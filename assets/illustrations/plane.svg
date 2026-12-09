@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Paper plane illustration"><g><defs><linearGradient id="rev" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7A066"/><stop offset="1" stop-color="#C2380F"/></linearGradient></defs>
+      <path d="M26 132L214 40L120 204Z" fill="#F7F1EA" stroke="#170E0A" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M214 40L102 150L120 204Z" fill="url(#rev)" stroke="#170E0A" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M26 132L102 150L214 40" fill="none" stroke="#170E0A" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="60" y="118" width="44" height="3" rx="1.5" fill="#7A675D" transform="rotate(-26 80 110)"/><rect x="66" y="108" width="36" height="3" rx="1.5" fill="#7A675D" transform="rotate(-26 80 110)"/><rect x="72" y="98" width="28" height="3" rx="1.5" fill="#7A675D" transform="rotate(-26 80 110)"/><rect x="78" y="88" width="20" height="3" rx="1.5" fill="#7A675D" transform="rotate(-26 80 110)"/>
+      <path d="M30 186C60 176 74 200 104 190" fill="none" stroke="#2E46FF" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/></g></svg>

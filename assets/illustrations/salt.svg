@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Salt crystal illustration"><g>
+      <path d="M120 30L196 74V162L120 206L44 162V74Z" fill="#170E0A"/><path d="M120 30L196 74L120 118L44 74Z" fill="#F7F1EA"/>
+      <path d="M44 74L120 118V206L44 162Z" fill="#F4B48A"/><path d="M196 74L120 118V206L196 162Z" fill="#EF6A24"/>
+      <path d="M82 52L158 96M158 52L82 96" stroke="#170E0A" stroke-width="2" opacity=".25"/><circle cx="120" cy="74" r="6" fill="#2E46FF"/>
+      <rect x="140" y="140" width="40" height="8" rx="4" fill="#170E0A" transform="rotate(-30 160 144)"/></g></svg>
