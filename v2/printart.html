@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Print art v2 (local render tool)</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:transparent;overflow:hidden}svg{display:block}</style>
+</head>
+<body>
+<div id="art"></div>
+<!-- ?a=<name> renders one print, transparent, for the PSD compositor. Same names and sizes as v1. -->
+<script src="kit.js"></script>
+<script>
+(async () => {
+  const { K, RAL, softB, loopB, wordmark, grain, field, card, drawLoops } = BV2;
+  const sv = (w, h, inner, vb) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb || `0 0 ${w} ${h}`}" preserveAspectRatio="none">${inner}</svg>`;
+  const T = (x, y, s, txt, fill, { w = 800, a = 'start', ls = -.035, o = 1 } = {}) => `<text x="${x}" y="${y}" font-family="${RAL}" font-weight="${w}" font-size="${s}" letter-spacing="${ls * s}" fill="${fill}" text-anchor="${a}" opacity="${o}">${txt}</text>`;
+  const CAP = (x, y, s, txt, fill, a = 'start') => T(x, y, s, txt.toUpperCase(), fill, { w: 600, a, ls: .22 });
+  const icon = async (k, col) => { const t = await (await fetch(`icons/${k}-${col}.svg`)).text(); return t; };
+  const COLS = [['toll', 'Toll Gate', 'Every two weeks'], ['salt', 'Salt', 'Monthly'], ['ideas', 'Fictional Ideas', 'Monthly'], ['weekly', 'The Broad Weekly', 'Every week'], ['rant', 'The Rant', 'Every two weeks']];
+
+  const ART = {
+    /* ink hoodie, back: the B in its loop, the line under it. No panel */
+    hoodback: () => sv(600, 560, `${loopB(120, 0, 360, { fill: K.yellow, slot: K.cer, fold: 'linen', loop: K.yellow, lw: 2.6 })}
+      ${T(300, 430, 40, 'new media for', K.yellow, { w: 500, a: 'middle', ls: -.01 })}
+      ${T(300, 478, 40, 'the first continent', K.yellow, { w: 500, a: 'middle', ls: -.01 })}
+      ${CAP(300, 540, 15, 'thebroad.live', K.linen, 'middle')}`),
+    /* ink hoodie, front: the wordmark, small, centre chest */
+    hoodfront: () => sv(460, 276, wordmark(0, 0, 460, { fill: K.yellow, loop: K.yellow, lw: 2.4 })),
+    /* white tee: the line, one word looped */
+    tee: () => sv(760, 620, `${softB(54, 0, 74, { fill: K.java, slot: K.harm, fold: 'grey' })}
+      <text font-family="${RAL}" font-weight="800" font-size="118" letter-spacing="-4.6" fill="${K.java}"><tspan x="44" y="222">New media</tspan><tspan x="44" y="336">for the first</tspan></text>
+      <text font-family="${RAL}" font-weight="800" font-size="118" letter-spacing="-4.6" fill="${K.java}"><tspan x="44" y="450" data-loop="${K.harm},7">continent</tspan><tspan>.</tspan></text>
+      ${CAP(48, 560, 19, 'The Broad · thebroad.live', K.java)}`),
+    /* black tote: a rounded Dusk card with the folded corner, the B in its loop on it */
+    toteink: () => { const c = card(108, 700, 554, 560, { r: 22, e: 70 });
+      return sv(769, 1553, `<rect width="769" height="1553" fill="#141110"/><defs><clipPath id="tc"><path d="${c.d}"/></clipPath></defs>
+      <g clip-path="url(#tc)">${field('dusk', 108, 700, 554, 560)}<g transform="translate(108 700)">${grain(554, 560, .55)}</g></g>${c.ear}
+      ${loopB(205, 790, 360, { fill: K.java, slot: K.cer, fold: 'grey', loop: K.java, lw: 2.4 })}
+      ${T(385, 1340, 42, 'the length and breadth', K.yellow, { w: 600, a: 'middle', ls: -.01 })}
+      ${T(385, 1390, 42, 'of a continent.', K.yellow, { w: 600, a: 'middle', ls: -.01 })}
+      ${CAP(385, 1446, 17, 'thebroad.live', K.linen, 'middle')}`); },
+    /* natural tote: the columns as a masthead, with their rock-art marks */
+    totecols: async () => { const L = 104, R = 668, top = 860, G = 84;
+      const ics = await Promise.all(COLS.map(([k]) => icon(k, 'java')));
+      const rows = COLS.map(([k, n, cad], i) => { const y = top + 26 + i * G;
+        return `${ics[i].replace('<svg ', `<svg x="${L}" y="${y}" width="44" height="53" `)}
+          ${T(L + 64, y + 40, 40, n, K.java, { w: 700, ls: -.02 })}
+          ${CAP(R, y + 38, 13, cad, K.java, 'end')}
+          <rect x="${L}" y="${y + G - 14}" width="${R - L}" height="2" fill="${K.java}" opacity=".5"/>`; }).join('');
+      return sv(769, 1422, `${wordmark(205, 640, 360, { fill: K.java, loop: K.java, lw: 2 })}
+        <rect x="${L}" y="${top}" width="${R - L}" height="4" fill="${K.java}"/>${rows}
+        ${T(385, top + 26 + 5 * G + 26, 24, 'new media for the first continent', K.java, { w: 500, a: 'middle', ls: -.005 })}`); },
+    /* bus shelter: crumpled Sceptre, the headline, one word looped, the glass B */
+    poster: () => { const W = 881, H = 1350, c = card(0, 0, W, H, { r: 0, e: 96 });
+      return sv(W, H, `<image href="tex/crumpled-sceptre.jpg" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>
+        <defs><linearGradient id="pv" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="${K.java}" stop-opacity="0"/><stop offset="1" stop-color="${K.java}" stop-opacity=".7"/></linearGradient></defs>
+        <rect width="${W}" height="${H}" fill="url(#pv)"/>${grain(W, H, .4)}
+        ${wordmark(48, 40, 250, { fill: K.yellow, glass: true, lw: 2.4 })}
+        <text font-family="${RAL}" font-weight="800" font-size="158" letter-spacing="-6.5" fill="${K.yellow}"><tspan x="64" y="420">Read the</tspan></text>
+        <text font-family="${RAL}" font-weight="800" font-size="158" letter-spacing="-6.5" fill="${K.yellow}"><tspan x="64" y="574" data-loop="${K.linen},7">whole</tspan></text>
+        <text font-family="${RAL}" font-weight="800" font-size="158" letter-spacing="-6.5" fill="${K.yellow}"><tspan x="64" y="728">continent.</tspan></text>
+        ${T(68, 820, 34, 'new media for the first continent', K.linen, { w: 500, ls: -.005 })}
+        ${loopB(640, 960, 200, { fill: '#FFFFFF', slot: K.cer, fold: 'grey', glass: true, lw: 3 })}
+        <rect y="${H - 120}" width="${W}" height="120" fill="${K.java}" opacity=".92"/>
+        ${CAP(64, H - 52, 19, 'Five columns · One continent', K.linen)}
+        ${T(W - 64, H - 50, 32, 'thebroad.live', K.yellow, { w: 700, a: 'end', ls: -.01 })}${c.ear}`); },
+    /* citylight: Salt, a graded portrait on a rounded card, Soil ground */
+    lightbox: () => { const W = 835, H = 1269, c = card(48, 48, W - 96, 760, { r: 20, e: 70 });
+      return sv(W, H, `<image href="tex/earth-soil.jpg" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/><rect width="${W}" height="${H}" fill="${K.soil}" opacity=".55"/>
+        <defs><clipPath id="lc"><path d="${c.d}"/></clipPath></defs>
+        <g clip-path="url(#lc)"><image href="img/pexels-11572516-haze.jpg" x="48" y="48" width="${W - 96}" height="760" preserveAspectRatio="xMidYMid slice"/><g transform="translate(48 48)">${grain(W - 96, 760, .45)}</g></g>${c.ear}
+        <rect x="80" y="80" width="170" height="46" rx="23" fill="${K.yellow}"/>${CAP(165, 111, 17, 'Salt · 03', K.java, 'middle')}
+        <text font-family="${RAL}" font-weight="800" font-size="96" letter-spacing="-3.6" fill="${K.yellow}"><tspan x="56" y="930">The known</tspan></text>
+        <text font-family="${RAL}" font-weight="800" font-size="96" letter-spacing="-3.6" fill="${K.yellow}"><tspan x="56" y="1030">and the </tspan><tspan data-loop="${K.harm},6">unseen</tspan><tspan>.</tspan></text>
+        ${CAP(60, 1110, 17, 'A new conversation every month', K.linen)}
+        ${CAP(60, 1142, 17, 'thebroad.live/salt', K.haze)}
+        ${loopB(650, 1070, 150, { fill: K.yellow, slot: K.cer, fold: 'linen', loop: K.yellow, lw: 3 })}`); },
+    /* 48-sheet: the Dusk field, soft light and grain, no sun */
+    billboard: () => sv(2464, 1249, `${field('dusk', 0, 0, 1000, 507)}${grain(1000, 507, .5, 1.4)}
+      <text font-family="${RAL}" font-weight="800" font-size="92" letter-spacing="-3.5" fill="${K.bone}"><tspan x="52" y="170">New media for the</tspan></text>
+      <text font-family="${RAL}" font-weight="800" font-size="92" letter-spacing="-3.5" fill="${K.bone}"><tspan x="52" y="290">first </tspan><tspan data-loop="${K.java},5">continent</tspan><tspan>.</tspan></text>
+      ${loopB(796, 96, 180, { fill: K.java, slot: K.cer, fold: 'grey', loop: K.java, lw: 3 })}
+      <rect y="420" width="1000" height="87" fill="${K.java}"/>
+      ${wordmark(34, 418, 150, { fill: K.yellow, loop: K.yellow, lw: 2.4 })}
+      ${CAP(222, 470, 11, 'Toll Gate · Salt · Fictional Ideas · The Weekly · The Rant', K.linen)}
+      ${T(950, 472, 22, 'thebroad.live', K.yellow, { w: 700, a: 'end', ls: -.01 })}`, '0 0 1000 507')
+  };
+  const a = (location.search.match(/a=(\w+)/) || [])[1];
+  await document.fonts.load('800 100px Raleway'); await document.fonts.load('500 100px Raleway'); await document.fonts.load('600 100px Raleway'); await document.fonts.load('700 100px Raleway');
+  const el = document.getElementById('art');
+  el.innerHTML = ART[a] ? await ART[a]() : '<p>unknown art</p>';
+  await new Promise((r) => requestAnimationFrame(() => r()));
+  drawLoops(el);
+  window.ART_NAMES = Object.keys(ART);
+})();
+</script>
+</body>
+</html>

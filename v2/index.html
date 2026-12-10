@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Broad · Outside: merch and street</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#F7F1EA;--java:#1D120E;--harm:#EF6A24;--sceptre:#490B0C;--soil:#462E24;--yellow:#F3E5C2;--linen:#CBC5BA;--cer:#A4BCD4;--lead:#6b5d55}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bone);color:var(--java);font:500 17px/1.6 Raleway,sans-serif;font-variant-numeric:lining-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+header{background:var(--java) url(tex/concrete-java.jpg) center/cover;color:var(--yellow);padding:clamp(40px,7vw,96px) 0 clamp(36px,6vw,72px)}
+header .top{display:flex;justify-content:space-between;font:600 12px/1 Raleway;letter-spacing:.2em;text-transform:uppercase;color:var(--linen)}
+header .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:clamp(30px,6vw,70px)}
+header .hero svg{width:100%;max-width:420px;height:auto}
+header h1{font:800 clamp(38px,5.6vw,72px)/1 Raleway;letter-spacing:-.035em;margin:0 0 18px}
+header p{color:var(--linen);max-width:46ch;margin:0}
+section{padding:clamp(48px,7vw,96px) 0;border-top:1px solid #1d120e1f}
+.folio{display:flex;justify-content:space-between;font:600 12px/1 Raleway;letter-spacing:.2em;text-transform:uppercase;color:var(--lead);margin-bottom:22px}
+h2{font:800 clamp(30px,4vw,48px)/1.02 Raleway;letter-spacing:-.035em;margin:0 0 14px;max-width:18ch}
+.lede{max-width:62ch;color:#3d302a;margin:0 0 32px}
+.changes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+.changes li{border-top:2px solid var(--java);padding-top:14px}.changes b{display:block;font:700 19px/1.2 Raleway;margin-bottom:6px}
+.soft{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.soft figure,.fields figure{margin:0}.soft .t{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;overflow:hidden}
+.soft .t svg{width:62%;height:auto}
+figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font:700 14px/1.3 Raleway}figcaption span{font:600 11px/1.3 Raleway;letter-spacing:.16em;text-transform:uppercase;color:var(--lead);text-align:right}
+.fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.fields .t{aspect-ratio:3/4;border-radius:14px;overflow:hidden}.fields svg{width:100%;height:100%;display:block}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.8vw,22px)}
+.grid figure{margin:0}.grid img{width:100%;display:block;border-radius:12px;background:#e9e2d8}
+.s12{grid-column:span 12}.s7{grid-column:span 7}.s5{grid-column:span 5}.s6{grid-column:span 6}.s4{grid-column:span 4}.s8{grid-column:span 8}
+.grid .tall img{aspect-ratio:4/5;object-fit:cover;height:auto}
+.note{font-size:14px;color:var(--lead);max-width:70ch;margin-top:28px}
+footer{background:var(--java);color:var(--linen);padding:40px 0;font-size:14px}
+@media(max-width:860px){header .hero,.changes{grid-template-columns:1fr}.soft{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:repeat(2,1fr)}.grid>*{grid-column:span 12}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><span>The Broad · Outside</span><span>v2 · in Excel's system</span></div>
+  <div class="hero"><div id="hero-mark"></div>
+    <div><h1>Merch and street, made real.</h1>
+    <p>Built on the direction Excel set: the pen loop, Sceptre, Soil and Java, Cerulean in the slot, Raleway throughout. Every print is composited into a real Photoshop template, so it takes the cloth's folds, the canvas weave and the poster's glass.</p></div></div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="folio"><span>What changed</span><span>01</span></div>
+  <h2>Three notes, answered.</h2>
+  <ul class="changes">
+    <li><b>Softer folds.</b>The B keeps its shape, but every corner and fold now carries a very slight round, and the fold light is gentler. Cards ease their corners the same way.</li>
+    <li><b>No sun.</b>Gradients are soft light with fine grain: a sweep of colour and two blooms, never a disc. Five fields, each with a job.</li>
+    <li><b>Real mockups.</b>No flat pastes. Prints sit inside the templates with the fabric's shadows and highlights over them, the way Photoshop places a smart object.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <div class="folio"><span>The folded B, softened</span><span>02</span></div>
+  <h2>Same B, a designer's touch.</h2>
+  <p class="lede">Left, the B as it was: hard corners, hard folds. Then the softened builds in the loop, on Excel's grounds.</p>
+  <div class="soft" id="soft"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="folio"><span>Fields</span><span>03</span></div>
+  <h2>Light, not a sun.</h2>
+  <p class="lede">Each field is a sweep of three colours from the palette, lit by two soft blooms, with film grain over it. They read as dust light and lagoon air without drawing anything literal.</p>
+  <div class="fields" id="fields"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="folio"><span>Merch</span><span>04</span></div>
+  <h2>Things a reader would carry.</h2>
+  <p class="lede">Ink and natural cloth, one colour moment each. The B in its loop on the back, the wordmark small on the chest, the line on the tee with one word circled.</p>
+  <div class="grid">
+    <figure class="s12"><img src="mockups/psd-hoodie-pair.jpg" alt="Ink hoodies, front and back, with the wordmark and the B in its loop"><figcaption>Hoodies, front and back<span>Wordmark on the chest · B and line on the back</span></figcaption></figure>
+    <figure class="s4 tall"><img src="mockups/psd-tee.jpg" alt="White tee: New media for the first continent, continent circled"><figcaption>Tee, white<span>The line, one word looped</span></figcaption></figure>
+    <figure class="s4 tall"><img src="mockups/psd-tote-ink.jpg" alt="Black tote with a Dusk card and the B in its loop"><figcaption>Tote, ink<span>Dusk card, folded corner</span></figcaption></figure>
+    <figure class="s4 tall"><img src="mockups/psd-tote-cols.jpg" alt="Natural tote with the five columns as a masthead"><figcaption>Tote, natural<span>The columns, with their marks</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="folio"><span>Street</span><span>05</span></div>
+  <h2>Read from across the road.</h2>
+  <p class="lede">One field or one photograph, one heavy headline, one word looped, the B at the foot. Crumpled Sceptre at the bus stop, Salt on a citylight, Dusk on the 48-sheet.</p>
+  <div class="grid">
+    <figure class="s12"><img src="mockups/psd-billboard.jpg" alt="48-sheet billboard: New media for the first continent"><figcaption>Billboard<span>48-sheet · Dusk field</span></figcaption></figure>
+    <figure class="s6 tall"><img src="mockups/psd-busstop-close.jpg" alt="Bus shelter poster: Read the whole continent"><figcaption>Bus shelter<span>Six-sheet · crumpled Sceptre</span></figcaption></figure>
+    <figure class="s6 tall"><img src="mockups/psd-citylight.jpg" alt="Citylight poster for Salt: The known and the unseen"><figcaption>Citylight<span>Salt · Haze grade on Soil</span></figcaption></figure>
+    <figure class="s12"><img src="mockups/psd-busstop.jpg" alt="The bus shelter in its street"><figcaption>Bus shelter, in the street<span>Wide</span></figcaption></figure>
+  </div>
+  <p class="note">Print files are in <code>v2/prints/</code>. Copies named to match Excel's repo (<code>assets/merch/</code>, <code>assets/street/</code>) are in <code>v2/drop-in/</code>. Mockup templates: hoodie and tee by Yasir Jawaid for Graphic Design Junction; tote, bus shelter, citylight and billboard by Mockups Design, free for commercial use. Photograph: Kayode Balogun on Pexels. Textures and column marks from Excel's identity repo.</p>
+</div></section>
+
+<footer><div class="wrap">The Broad Media · The Broad · The Broad Studio · new media for the first continent · thebroad.live</div></footer>
+
+<script src="kit.js"></script>
+<script>
+(() => {
+  const { K, softB, loopB, wordmark, grain, field } = BV2;
+  const sv = (vb, inner) => `<svg viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+  document.getElementById('hero-mark').innerHTML = sv('0 0 300 180', wordmark(0, 0, 300, { fill: K.yellow, glass: true, lw: 2 }));
+  const BODY = 'M14 14H60L72 26V40L62 50H68L80 62V74L68 86H14Z M32 28H58V36H32Z M32 64H66V72H32Z';
+  const hard = `<svg viewBox="0 0 94 100" aria-hidden="true"><path d="${BODY}" fill-rule="evenodd" fill="#111"/><path d="M60 14L72 26H60Z M72 40L62 50V40Z M68 50L80 62H68Z M80 74L68 86V74Z" fill="#9C9A97"/><path d="M32 64H66V72H32Z" fill="${K.yellow}"/></svg>`;
+  const S = [
+    ['Before', 'Hard corners', `background:#e9e2d8`, hard],
+    ['Primary, softened', 'Black on concrete', `background:#9C9A97 url(tex/concrete-grey.jpg) center/cover`, sv('0 0 180 180', loopB(0, 0, 180, { fill: '#111', slot: K.yellow, loop: '#111', lw: 2.6 }))],
+    ['On Sceptre', 'Glass loop', `background:${K.sceptre} url(tex/crumpled-sceptre.jpg) center/cover`, sv('0 0 180 180', loopB(0, 0, 180, { fill: '#fff', slot: K.cer, glass: true, lw: 2.6 }))],
+    ['On Harmattan', 'Java and Cerulean', `background:${K.harm}`, sv('0 0 180 180', loopB(0, 0, 180, { fill: K.java, slot: K.cer, loop: K.java, lw: 2.6 }))]
+  ];
+  document.getElementById('soft').innerHTML = S.map(([n, d, bg, svg]) => `<figure><div class="t" style="${bg}">${svg}</div><figcaption>${n}<span>${d}</span></figcaption></figure>`).join('');
+  const F = [['dusk', 'Dusk', 'Covers, billboards'], ['ember', 'Ember', 'Toll Gate, posters'], ['noon', 'Noon', 'Essays, light covers'], ['night', 'Night', 'The Rant, night video'], ['cer', 'Cerulean', 'Fictional Ideas, Studio']];
+  document.getElementById('fields').innerHTML = F.map(([k, n, d]) => `<figure><div class="t">${sv('0 0 300 400', field(k, 0, 0, 300, 400) + grain(300, 400, .5, 1.1))}</div><figcaption>${n}<span>${d}</span></figcaption></figure>`).join('');
+})();
+</script>
+</body>
+</html>
