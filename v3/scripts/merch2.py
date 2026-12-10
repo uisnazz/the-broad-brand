@@ -102,7 +102,7 @@ def main():
     save(fabric(photo("pexels-6787035.jpg"), art("print-columns-java.png"), 722, 330, 150, depth=3), "m-tote-natural.jpg")
     save(fabric(photo("pexels-6786665.jpg"), art("print-panel.png"), 500, 960, 330, dark=True, depth=4), "m-tote-black.jpg")
     # ---- the column line
-    save(fabric(photo("pexels-9558766.jpg"), art("x-print-tee-rant.png"), 625, 1090, 290, dark=True), "m-tee-black-rant.jpg")
+    save(fabric(photo("pexels-9558766.jpg"), art("x-print-tee-rant.png"), 631, 1090, 290, dark=True), "m-tee-black-rant.jpg")
     save(fabric(photo("pexels-6786614.jpg"), art("x-print-tee-toll.png"), 432, 165, 195), "m-tee-white-toll.jpg")
     # ---- The Broad Studio
     save(fabric(photo("pexels-12025472.jpg"), art("x-print-studio-crew-back.png"), 578, 215, 250, depth=3), "m-studio-crew-tee.jpg")
