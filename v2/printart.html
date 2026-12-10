@@ -33,13 +33,13 @@
       <text font-family="${RAL}" font-weight="800" font-size="118" letter-spacing="-4.6" fill="${K.java}"><tspan x="44" y="450" data-loop="${K.harm},7">continent</tspan><tspan>.</tspan></text>
       ${CAP(48, 560, 19, 'The Broad · thebroad.live', K.java)}`),
     /* black tote: a rounded Dusk card with the folded corner, the B in its loop on it */
-    toteink: () => { const c = card(108, 700, 554, 560, { r: 22, e: 70 });
+    toteink: () => { const c = card(194, 930, 380, 380, { r: 18, e: 52 });
       return sv(769, 1553, `<rect width="769" height="1553" fill="#141110"/><defs><clipPath id="tc"><path d="${c.d}"/></clipPath></defs>
-      <g clip-path="url(#tc)">${field('dusk', 108, 700, 554, 560)}<g transform="translate(108 700)">${grain(554, 560, .55)}</g></g>${c.ear}
-      ${loopB(205, 790, 360, { fill: K.java, slot: K.cer, fold: 'grey', loop: K.java, lw: 2.4 })}
-      ${T(385, 1340, 42, 'the length and breadth', K.yellow, { w: 600, a: 'middle', ls: -.01 })}
-      ${T(385, 1390, 42, 'of a continent.', K.yellow, { w: 600, a: 'middle', ls: -.01 })}
-      ${CAP(385, 1446, 17, 'thebroad.live', K.linen, 'middle')}`); },
+      <g clip-path="url(#tc)">${field('dusk', 194, 930, 380, 380)}<g transform="translate(194 930)">${grain(380, 380, .55)}</g></g>${c.ear}
+      ${loopB(254, 980, 260, { fill: K.java, slot: K.cer, fold: 'grey', loop: K.java, lw: 2.4 })}
+      ${T(384, 1378, 32, 'the length and breadth', K.yellow, { w: 600, a: 'middle', ls: -.01 })}
+      ${T(384, 1416, 32, 'of a continent.', K.yellow, { w: 600, a: 'middle', ls: -.01 })}
+      ${CAP(384, 1460, 14, 'thebroad.live', K.linen, 'middle')}`); },
     /* natural tote: the columns as a masthead, with their rock-art marks */
     totecols: async () => { const L = 104, R = 668, top = 860, G = 84;
       const ics = await Promise.all(COLS.map(([k]) => icon(k, 'java')));

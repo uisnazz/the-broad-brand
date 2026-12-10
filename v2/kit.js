@@ -71,7 +71,7 @@ function drawLoops(root) {
       const r = el.getBoundingClientRect();
       const p1 = new DOMPoint(r.left, r.top).matrixTransform(inv), p2 = new DOMPoint(r.right, r.bottom).matrixTransform(inv);
       const [color, w] = el.dataset.loop.split(',');
-      const cx = (p1.x + p2.x) / 2, cy = (p1.y + p2.y) / 2 - (p2.y - p1.y) * .03, bw = (p2.x - p1.x) * 1.24, bh = (p2.y - p1.y) * 1.12;
+      const cx = (p1.x + p2.x) / 2, cy = (p1.y + p2.y) / 2 - (p2.y - p1.y) * .03, bw = (p2.x - p1.x) * 1.14, bh = (p2.y - p1.y) * 1.2;
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.setAttribute('transform', `translate(${cx} ${cy}) scale(${bw / 250} ${bh / 138}) translate(-160 -92)`);
       g.innerHTML = color === 'glass' ? loopStroke(WLOOP, { w: 2, glass: true }).replace(/stroke-width="([\d.]+)"/g, (m, v) => `stroke-width="${v}" vector-effect="non-scaling-stroke"`).replace(/stroke-width="([\d.]+)" vector/g, (m, v) => `stroke-width="${v * (+w || 6) / 2}" vector`)

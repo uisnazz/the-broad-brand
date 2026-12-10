@@ -1,0 +1,30 @@
+/* client presentation: big plates, short captions */
+.pres{background:var(--paper)}
+.pcover{min-height:min(100svh,920px);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(20px,4vw,56px);color:var(--paper);--sx:64%;--sy:16%;--sw:clamp(90px,18%,280px)}
+.pcover>*{position:relative;z-index:4}
+.pc-top,.pc-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:.12em}
+.pc-sm{width:34px;display:block}
+.pc-bot span:first-child{font-family:var(--display);font-weight:800;font-size:clamp(18px,2.4vw,30px);letter-spacing:-.02em}
+.pc-mid{align-self:end;width:min(92%,1100px);margin-bottom:clamp(24px,6vh,72px)}
+.pc-mid svg{width:100%;height:auto;display:block}
+.plate{padding:clamp(64px,10vw,140px) 0}
+.ph{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:baseline;margin-bottom:clamp(24px,4vw,48px)}
+.ph>span{font-family:var(--mono);font-size:13px;opacity:.6}
+.ph h2{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(36px,6vw,84px);letter-spacing:-.04em;line-height:.95}
+.ph p{grid-column:2;margin:14px 0 0;max-width:52ch;font-size:17px;opacity:.75}
+.hero-mark{display:grid;place-items:center;padding:clamp(20px,6vw,80px) 0}
+.hero-mark svg{width:min(56%,460px);height:auto}
+.wordmark{background:var(--white);display:grid;place-items:center;padding:clamp(40px,8vw,120px) 8%}
+.wordmark svg{width:100%;max-width:980px;height:auto}
+.tile .lk svg{width:86%}
+.ptype{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
+.ptype>div{background:var(--white);padding:clamp(20px,3vw,40px);display:grid;gap:10px}
+.ptype b{font-size:clamp(80px,12vw,180px);line-height:.9;letter-spacing:-.04em}
+.ptype span{font-family:var(--mono);font-size:12px;opacity:.65}
+.pt-a b{font-family:var(--display);font-weight:800}.pt-b b{font-family:var(--text);font-weight:400}.pt-c b{font-family:var(--mono);font-weight:400;letter-spacing:-.06em}
+.pt-line{font-family:var(--display);font-weight:800;font-size:clamp(40px,8vw,120px);letter-spacing:-.045em;line-height:.95;margin:clamp(24px,4vw,48px) 0 0}
+.pfoot{padding:clamp(40px,6vw,80px) 0}
+.pf-l svg{width:min(320px,70%);height:auto}
+.pfoot .mcred{margin-top:24px;opacity:.6}
+@media(max-width:700px){.ptype{grid-template-columns:1fr}.ph{grid-template-columns:1fr}.ph p{grid-column:1}}
+.psub{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,32px);letter-spacing:-.02em;margin:clamp(36px,5vw,64px) 0 18px}
