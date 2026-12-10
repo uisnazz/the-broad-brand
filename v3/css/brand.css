@@ -13,9 +13,15 @@ html{font-variant-numeric:lining-nums}
   --body:Raleway,"Helvetica Neue",Arial,sans-serif;  /* one family: Raleway 800 for headlines, 500 for reading */
   --metal:linear-gradient(45deg,#76716B 0%,#B9B4AE 48%,#F2EFEA 100%);
   --ear-hot:linear-gradient(45deg,#8A2E1A 0%,#C2380F 40%,#F4B48A 100%);
-  --dusk:linear-gradient(180deg,#C2380F 0%,#EF6A24 55%,#F4B48A 100%);
-  --noon:linear-gradient(180deg,#F4B48A 0%,#F7F1EA 100%);
-  --night:linear-gradient(180deg,#1D120E 0%,#3A0A0B 70%,#490B0C 100%);
+  /* v3 gradient play: soft, grainy washes. Each one is a field of its colour with light pooled in it, never a sun. */
+  --dusk:radial-gradient(120% 80% at 85% 105%,#F7C9A4 0%,rgba(244,180,138,0) 55%),radial-gradient(90% 70% at 10% 0%,#A82E0D 0%,rgba(168,46,13,0) 60%),linear-gradient(170deg,#C2380F 0%,#E2531A 38%,#EF6A24 62%,#F4B48A 100%);
+  --noon:radial-gradient(80% 70% at 100% 0%,#F4B48A 0%,rgba(244,180,138,0) 70%),radial-gradient(90% 80% at 0% 100%,#F3E5C2 0%,rgba(243,229,194,0) 70%),linear-gradient(180deg,#F8DCC4 0%,#F7F1EA 100%);
+  --night:radial-gradient(90% 60% at 80% 110%,#7A1A10 0%,rgba(122,26,16,0) 60%),radial-gradient(70% 60% at 0% 0%,#2C1A13 0%,rgba(44,26,19,0) 70%),linear-gradient(180deg,#1D120E 0%,#33100C 60%,#490B0C 100%);
+  --ember:radial-gradient(110% 70% at 50% 120%,#EF6A24 0%,rgba(239,106,36,0) 60%),linear-gradient(180deg,#490B0C 0%,#7E1D0D 50%,#C2380F 100%);
+  --tide:radial-gradient(100% 80% at 100% 100%,#F4B48A 0%,rgba(244,180,138,0) 60%),linear-gradient(200deg,#8FA9C4 0%,#A4BCD4 45%,#D9C7B8 100%);
+  --harm-soft:radial-gradient(90% 70% at 90% 0%,#F58A4A 0%,rgba(245,138,74,0) 60%),radial-gradient(100% 80% at 0% 100%,#E2561A 0%,rgba(226,86,26,0) 65%),#EF6A24;
+  --cer-soft:radial-gradient(90% 70% at 100% 0%,#C3D3E3 0%,rgba(195,211,227,0) 60%),radial-gradient(100% 80% at 0% 100%,#8DA7C2 0%,rgba(141,167,194,0) 65%),#A4BCD4;
+  --sce-soft:radial-gradient(90% 70% at 85% 100%,#6E1510 0%,rgba(110,21,16,0) 60%),radial-gradient(80% 60% at 0% 0%,#360707 0%,rgba(54,7,7,0) 70%),#490B0C;
   --ease:cubic-bezier(.2,.7,.1,1);
 }
 
@@ -26,16 +32,18 @@ html{font-variant-numeric:lining-nums}
 
 /* Flat grounds with grain (the default) */
 .g-bone{background:var(--bone);color:var(--java)}
-.g-harm{background:var(--harmattan);color:var(--java)}
+.g-harm{background:var(--harm-soft);color:var(--java)}
 .g-lat{background:var(--laterite);color:var(--bone)}
 .g-haze{background:var(--haze);color:var(--java)}
-.g-sce{background:var(--sceptre);color:var(--bone)}
-.g-cer{background:var(--cerulean);color:var(--java)}
+.g-sce{background:var(--sce-soft);color:var(--bone)}
+.g-cer{background:var(--cer-soft);color:var(--java)}
 .g-soil{background:var(--soil);color:var(--bone)}
 .g-java{background:var(--java);color:var(--bone)}
 .g-dusk{background:var(--dusk);color:var(--bone)}
 .g-noon{background:var(--noon);color:var(--java)}
 .g-night{background:var(--night);color:var(--bone)}
+.g-ember{background:var(--ember);color:var(--bone)}
+.g-tide{background:var(--tide);color:var(--java)}
 
 /* Textures: for moments only (covers, the B, posters, merch) */
 .tx-foil{background:#1D120E url(../assets/textures/foil-java.jpg) center/cover}
@@ -60,7 +68,7 @@ html{font-variant-numeric:lining-nums}
 .pat{position:absolute;inset:0;pointer-events:none;background-size:cover;background-position:center}
 
 /* Film grain over flat fields */
-.grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;z-index:1;
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.3;mix-blend-mode:overlay;z-index:1;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
 
 /* The sun disc of the dusk gradient: a haze circle low in the frame */
