@@ -237,6 +237,8 @@ page("poster-bus-shelter", 1200, 2100, f"""
 <div class="g-harm fill"><div class="grain"></div>
 <div class="abs" style="left:100px;top:110px">{mark(240, "harm")}</div>
 <div class="abs" style="left:100px;right:90px;top:560px">{hl("New media for the first " + loopword("continent", "#1D120E", after="."), 190, "#1D120E", "line-height:.92")}</div>
+<div class="abs" style="left:100px;right:100px;top:1330px;display:flex;justify-content:space-between;align-items:flex-end"><img src="../assets/icons/toll-java.svg" alt="" style="height:190px;width:auto"><img src="../assets/icons/salt-java.svg" alt="" style="height:190px;width:auto"><img src="../assets/icons/ideas-java.svg" alt="" style="height:190px;width:auto"><img src="../assets/icons/weekly-java.svg" alt="" style="height:190px;width:auto"><img src="../assets/icons/rant-java.svg" alt="" style="height:190px;width:auto"></div>
+<div class="abs" style="left:100px;right:100px;top:1560px;height:4px;background:#1D120E"></div>
 <div class="abs" style="left:0;right:0;bottom:0;height:300px;background:#1D120E;display:flex;align-items:center;justify-content:space-between;padding:0 100px">
 <span class="hl" style="font-size:58px;color:#F4B48A">Five columns. One continent.</span></div></div>""",
      "assets/street/poster-bus-shelter.png")
@@ -259,7 +261,7 @@ page("poster-billboard", 2400, 1200, f"""
 
 page("poster-wall", 1540, 1000, f"""
 <div class="g-dusk fill"><div class="grain"></div>
-<div class="abs" style="left:90px;top:110px">{hl("Read the " + loopword("whole", BONE), 190, BONE)}{hl("continent.", 190, BONE)}<p class="tag" style="margin:36px 0 0;font-size:44px;color:#490B0C">new media for the first continent</p></div>
+<div class="abs" style="left:90px;top:110px">{hl("Read the " + loopword("whole", BONE), 190, BONE)}{hl("continent.", 190, BONE)}</div>
 <div class="abs" style="left:0;right:0;bottom:0;height:170px;background:#1D120E;display:flex;align-items:center;justify-content:space-between;padding:0 90px">
 <div style="display:flex;align-items:center;gap:24px">{mark(110)}<span class="hl" style="font-size:54px;color:{BONE}">The Broad</span></div>
 <span class="tag" style="font-size:34px;color:#F4B48A">new media for the first continent</span></div></div>""",

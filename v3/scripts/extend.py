@@ -66,19 +66,18 @@ page("x-print-hood-front", 900, 900, f"""
      "assets/merch/x-print-hood-front.png", transparent=True)
 
 # White tee: Toll Gate. The pictogram, the question, one loop.
-page("x-print-tee-toll", 1300, 1200, f"""
-<div class="fill" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 90px;gap:56px">
-{icon("toll", "java", 260)}
-{hl("Who pays at the " + loopword("border", LAT, 2.6, "?"), 150, JAVA, "line-height:.98")}
-<span class="label" style="font-size:34px;color:{JAVA};letter-spacing:.24em">TOLL GATE · THE BROAD</span></div>""",
+page("x-print-tee-toll", 1200, 1200, f"""
+<div class="fill" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:50px">
+{icon("toll", "java", 210)}
+{hl("Who pays at<br>the " + loopword("border", LAT, 2.6, "?"), 140, JAVA, "line-height:1")}
+<span class="label" style="font-size:30px;color:{JAVA};letter-spacing:.24em">TOLL GATE · THE BROAD</span></div>""",
      "assets/merch/x-print-tee-toll.png", transparent=True)
 
-# Black tee: The Rant.
-page("x-print-tee-rant", 1300, 1200, f"""
-<div class="fill" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 90px;gap:60px">
-{icon("rant", "linen", 240)}
-{hl("Nobody is coming. " + loopword("Build", HARM, 2.6, "."), 160, YEL, "line-height:.98")}
-<span class="label" style="font-size:34px;color:{LIN};letter-spacing:.24em">THE RANT · EVERY TWO WEEKS</span></div>""",
+page("x-print-tee-rant", 1200, 1200, f"""
+<div class="fill" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:56px">
+{icon("rant", "linen", 200)}
+{hl("Nobody is coming.<br>" + loopword("Build", HARM, 2.6, "."), 150, YEL, "line-height:1")}
+<span class="label" style="font-size:30px;color:{LIN};letter-spacing:.24em">THE RANT · EVERY TWO WEEKS</span></div>""",
      "assets/merch/x-print-tee-rant.png", transparent=True)
 
 # White tee on a model: Fictional Ideas.
@@ -174,11 +173,53 @@ page("x-li-studio", 1584, 396, f"""
      "assets/social/x-li-studio.png")
 
 
+# ------------------------------------------------------------ The Broad Studio: crew kit
+def studio_lockup(w, ink, style="flat"):
+    return (f'<div style="display:flex;align-items:center;gap:{w*0.08:.0f}px">{wordmark(w, ink, style)}'
+            f'<span class="tag" style="font-size:{w*0.15:.0f}px;color:{ink};border-left:{max(2, w//120)}px solid {ink};padding-left:{w*0.08:.0f}px">studio</span></div>')
+
+page("x-print-studio-crew-front", 1000, 600, f"""
+<div class="fill" style="display:grid;place-items:center">{studio_lockup(560, JAVA)}</div>""",
+     "assets/merch/x-print-studio-crew-front.png", transparent=True)
+
+page("x-print-studio-crew-back", 1200, 1300, f"""
+<div class="fill" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:40px">
+<span class="label" style="font-size:44px;color:{JAVA};letter-spacing:.5em">CREW</span>
+{hl("Stories that<br>need " + loopword("room", CER, 2.8, "."), 170, JAVA, "line-height:.98")}
+<div style="display:flex;gap:26px;align-items:center;margin-top:10px">{bare_b(70, JAVA, CER)}<span class="label" style="font-size:30px;color:{JAVA};letter-spacing:.22em">THE BROAD STUDIO · FILM · DESIGN · RESEARCH</span></div></div>""",
+     "assets/merch/x-print-studio-crew-back.png", transparent=True)
+
+# cap: a woven patch, the B in its loop on Cerulean
+page("x-print-cap-patch", 700, 520, f"""
+<div class="fill" style="display:grid;place-items:center"><div style="width:620px;height:440px;border-radius:70px;background:{CER};box-shadow:inset 0 0 0 14px #8FA9C2, inset 0 0 0 18px {JAVA};display:flex;align-items:center;justify-content:center;gap:28px">
+{mark(250, "cer")}<span class="hl" style="font-size:86px;color:{JAVA};line-height:.9">studio</span></div></div>""",
+     "assets/merch/x-print-cap-patch.png", transparent=True)
+
+# lanyard cards, sized to the holder window (405 x 630)
+def card(name, ground, role, who, foot, on):
+    page(name, 810, 1260, f"""
+<div class="fill {ground}"><div class="grain"></div>
+<div class="abs" style="left:0;right:0;top:110px;display:flex;justify-content:center">{mark(330, on)}</div>
+<p class="label abs" style="left:0;right:0;top:560px;text-align:center;font-size:46px;margin:0;color:{JAVA};letter-spacing:.3em">{role}</p>
+<p class="hl abs" style="left:0;right:0;top:640px;text-align:center;font-size:82px;margin:0;color:{JAVA}">{who}</p>
+<div class="abs" style="left:0;right:0;bottom:0;height:230px;background:{JAVA};display:flex;align-items:center;justify-content:center">
+<span class="label" style="font-size:36px;color:{HAZE};letter-spacing:.2em">{foot}</span></div></div>""", f"assets/merch/{name}.jpg")
+
+card("x-card-press", "g-harm", "PRESS", "Name Surname", "THE BROAD · TOLL GATE", "harm")
+card("x-card-crew", "g-cer", "CREW", "Name Surname", "THE BROAD STUDIO", "cer")
+
+# Studio tote: a Cerulean card with grid paper
+page("x-print-tote-studio", 1100, 1400, f"""
+<div class="eared abs" style="--e:110px;left:80px;right:80px;top:60px;height:1000px;background:{CER} url(../assets/textures/grid-paper-cerulean.jpg) center/cover">{EAR}<div class="grain"></div>
+<div class="abs" style="left:80px;top:90px">{studio_lockup(420, JAVA)}</div>
+<div class="abs" style="left:80px;right:80px;bottom:90px">{hl("Film, design and research for stories that need " + loopword("room", JAVA, 2.6, "."), 92, JAVA, "line-height:1.02")}</div></div>""",
+     "assets/merch/x-print-tote-studio.png", transparent=True)
+
 def render():
     for name, w, h, out, transparent in JOBS:
         path = os.path.join(ROOT, out)
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        png = path if path.endswith(".png") else path + ".png"
+        png = os.path.splitext(path)[0] + ".png"
         args = [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--window-size={w},{h}",
                 "--virtual-time-budget=6000", f"--screenshot={png}", BASE + name + ".html"]
         if transparent:
