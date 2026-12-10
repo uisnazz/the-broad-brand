@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="p-chevron-yellow-on-sceptre" width="40" height="28" patternUnits="userSpaceOnUse" patternTransform="scale(1)"><path d="M20 20L0 20L20 0Z" fill="#F3E5C2"/><path d="M20 20L20 0L40 20Z" fill="#F3E5C2"/><rect x="0" y="22" width="40" height="3" fill="#F3E5C2"/></pattern></defs><rect width="800" height="480" fill="#490B0C"/><rect width="800" height="480" fill="url(#p-chevron-yellow-on-sceptre)"/></svg>

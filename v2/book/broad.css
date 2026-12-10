@@ -7,7 +7,7 @@ LAYOUT  Full-bleed bands alternating oxblood, bone and harmattan on a 12-column 
 */
 :root{
   color-scheme:light;
-  --ink:#1D120E;--oxblood:#462E24;--graphite:#490B0C;--lead:#6B5D55;--haze:#F4B48A;--silver:#CBC5BA;--mist:#E9E2D8;--paper:#F7F1EA;--white:#FFFBF6;--laterite:#C2380F;--harmattan:#EF6A24;--lagoon:#A4BCD4;
+  --ink:#1D120E;--oxblood:#462E24;--graphite:#490B0C;--lead:#6B4636;--haze:#F4B48A;--silver:#CBC5BA;--mist:#E9E2D8;--paper:#F7F1EA;--white:#FFFBF6;--laterite:#C2380F;--harmattan:#EF6A24;--lagoon:#A4BCD4;
   --sceptre:#490B0C;--soil:#462E24;--java:#1D120E;--cerulean:#A4BCD4;--yellow:#F3E5C2;--linen:#CBC5BA;
   --display:Raleway,"Helvetica Neue",Arial,sans-serif;--text:Raleway,"Helvetica Neue",Arial,sans-serif;--mono:Raleway,"Helvetica Neue",Arial,sans-serif;
   --ease:cubic-bezier(.2,.7,.1,1);--ease-in:cubic-bezier(.5,0,.75,0);
@@ -50,24 +50,13 @@ nav.top .links a{flex:none;font-family:var(--display);font-weight:600;font-size:
 nav.top .links a:hover,nav.top .links a:focus-visible{opacity:1;background:#ffffff14;outline:none}
 
 /* grained gradient surface (the Soli frame) */
-.surface{position:relative;overflow:hidden;isolation:isolate;background:
-  radial-gradient(70% 60% at 16% 10%,#F4B48A99 0%,transparent 62%),
-  radial-gradient(80% 75% at 96% 104%,#490B0CCC 0%,transparent 66%),
-  linear-gradient(35deg,#C2380F 0%,#EF6A24 55%,#F4B48A 100%)}
-/* v2: no sun. Soft light only: a sweep and two blooms, with grain */
+.surface{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#C2380F 0%,#EF6A24 55%,#F4B48A 100%)}
+/* the client's fields, exactly: flat sweeps with grain, no sun */
 .surface::before{display:none}
-.surface.light{background:
-  radial-gradient(60% 55% at 86% 8%,#FFFFFFAA 0%,transparent 62%),
-  radial-gradient(70% 60% at 8% 96%,#EF6A2430 0%,transparent 66%),
-  linear-gradient(35deg,#F4B48A 0%,#F8D3B2 50%,#F7F1EA 100%)}
-.surface.warm{background:
-  radial-gradient(60% 55% at 80% 14%,#F4B48A70 0%,transparent 62%),
-  radial-gradient(70% 70% at 8% 100%,#1D120ECC 0%,transparent 66%),
-  linear-gradient(35deg,#490B0C 0%,#C2380F 55%,#EF6A24 100%)}
-.surface.night{background:
-  radial-gradient(60% 55% at 86% 12%,#C2380F55 0%,transparent 64%),
-  radial-gradient(70% 70% at 10% 100%,#000000AA 0%,transparent 66%),
-  linear-gradient(35deg,#1D120E 0%,#2E1512 50%,#490B0C 100%)}
+.surface.light{background:linear-gradient(180deg,#F4B48A 0%,#F7F1EA 100%)}
+.surface.warm{background:linear-gradient(180deg,#490B0C 0%,#8A2E1A 55%,#C2380F 100%)}
+.surface.night{background:linear-gradient(180deg,#1D120E 0%,#3A0A0B 70%,#490B0C 100%)}
+.surface.foil,.pcover.foil{background:#1D120E url(../tex/foil-java.jpg) center/cover}
 .surface::after{content:"";position:absolute;inset:-50%;background:var(--grain);opacity:.42;mix-blend-mode:overlay;pointer-events:none;z-index:3}
 .surface.drift::before{animation:drift 26s ease-in-out infinite alternate}
 @keyframes drift{0%{transform:translate(-10%,-6%)}100%{transform:translate(10%,10%)}}
@@ -532,3 +521,12 @@ footer.end svg{width:28px}
 body{font-weight:500}
 .mono,.head .folio,.cap span:last-child,.sample,.chartcard footer,.chartcard .row span:last-child,code{font-family:var(--display)!important;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
 .t-lagoon,.tile.t-lagoon{color:var(--ink)!important}
+
+/* v2 grounds, as the client's book uses them */
+.band.haze{background:#F4B48A;color:#1D120E}.band.haze .small{color:#6B4636}
+.band.lat{background:#C2380F;color:#F7F1EA}
+.band.night{background:linear-gradient(180deg,#1D120E 0%,#3A0A0B 70%,#490B0C 100%);color:#F7F1EA}
+.band.soil{background:#462E24;color:#F7F1EA}
+.band.java{background:#1D120E;color:#F7F1EA}
+.band.lat .small,.band.night .small,.band.soil .small,.band.java .small{color:#F4B48A}
+.illos .art>div{width:100%;height:100%;display:grid;place-items:center}

@@ -5,7 +5,19 @@ const B = window.BROAD, C = B.C;
   const raw = B.pattern, V = window.BV2;
   const tex = (f, w, h, tint) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="../tex/${f}.jpg" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>${tint ? `<rect width="${w}" height="${h}" fill="${tint}" opacity=".18"/>` : ''}</svg>`;
   const fld = (k, w, h) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${V.field(k, 0, 0, w, h)}${V.grain(w, h, .5, 1)}</svg>`;
-  B.pattern = (id, o = {}) => {
+  /* his six colourways: every motif is drawn in one of these pairs */
+  const WAYS = [['#1D120E', '#F3E5C2'], ['#1D120E', '#A4BCD4'], ['#111111', '#9C9A97'], ['#CBC5BA', '#462E24'], ['#F3E5C2', '#1D120E'], ['#F3E5C2', '#490B0C']];
+  const rgb = (h) => { h = h.replace('#', '').slice(0, 6); return [0, 2, 4].map((i) => parseInt(h.substr(i, 2), 16)); };
+  const dist = (a, b) => { const x = rgb(a), y = rgb(b); return (x[0] - y[0]) ** 2 + (x[1] - y[1]) ** 2 + (x[2] - y[2]) ** 2; };
+  const lum = (h) => { const [r, g, b] = rgb(h); return .3 * r + .59 * g + .11 * b; };
+  const way = (o) => {
+    const c = o.color || '#1D120E', a = c.length > 7 ? c.slice(7) : '';
+    if (o.bg && o.bg !== 'none' && /^#/.test(o.bg)) { const w = WAYS.reduce((m, p) => dist(p[1], o.bg) < dist(m[1], o.bg) ? p : m); return { ...o, color: w[0], bg: w[1] }; }
+    return { ...o, color: (lum(c.slice(0, 7)) > 128 ? '#F3E5C2' : '#1D120E') + a };
+  };
+  B.WAYS = WAYS;
+  B.pattern = (id, o0 = {}) => {
+    const o = o0.keep ? o0 : way(o0);
     const w = o.w || 400, h = o.h || 240, big = !o.raw && w * h > 50000;
     if (id === 'chevron' && !o.raw) return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><rect width="${w}" height="${h}" fill="${o.bg && o.bg !== 'none' ? o.bg : o.color || C.ink}"/></svg>`;
     if (id === 'weave' && big) return fld((o.color || '').toUpperCase() === '#3B140A' ? 'night' : 'ember', w, h);
@@ -154,6 +166,8 @@ set('pairs', [['Java on Bone', C.paper, C.ink, '16.4 : 1 · AAA'], ['Yellow on S
 const pids = ['weave', 'chevron', 'rule', 'weekly', 'tollgate', 'ideas', 'salt', 'rant'];
 const pcol = [[C.ink, C.harmattan], [C.harmattan, C.oxblood], [C.ink, C.paper], [C.ink, C.haze], [C.paper, C.oxblood], [C.lagoon, C.paper], [C.ink, C.paper], [C.paper, C.lagoon]];
 set('patterns', pids.map((id, i) => `<div><div class="pt">${B.pattern(id, { color: pcol[i][0], bg: pcol[i][1], w: 400, h: 240, raw: 1 })}</div><div class="cap"><span>${B.PATTERN_INFO[id][0]}</span><span></span></div><p class="small" style="margin:6px 0 0">${B.PATTERN_INFO[id][1]}</p></div>`).join(''));
+set('ways', B.WAYS.map(([fg, bg], i) => { const n = ['Java on Yellow', 'Java on Cerulean', 'Black on Soli Grey', 'Linen on Soil', 'Yellow on Java', 'Yellow on Sceptre'][i];
+  return `<div><div class="pt">${B.pattern(['weave', 'ideas', 'chevron', 'salt', 'tollgate', 'rant'][i], { color: fg, bg, w: 400, h: 240, raw: 1, keep: 1 })}</div><div class="cap"><span>${n}</span><span>${fg} / ${bg}</span></div></div>`; }).join(''));
 if ($('gridfx')) $('gridfx').innerHTML = `<div class="gridlines" style="position:relative;width:100%;height:100%" id="gfx"></div>`;
 grid($('gfx'), [20, 50, 80], [33, 66], [[20, 33], [80, 33], [50, 66]]);
 
@@ -346,7 +360,10 @@ set('merchgrid', `<svg width="0" height="0" style="position:absolute" aria-hidde
 set('merchcredits', 'Mockup templates: hoodie and tee by Yasir Jawaid for Graphic Design Junction (graphicdesignjunction.com); totes and bus shelter by Mockups Design (mockups-design.com). Free for commercial use. Prints composited from the brand files.');
 
 /* ── ILLUSTRATION ── */
-set('illos', Object.entries(B.ILLOS).map(([k, [n, d]]) => `<figure><div class="art">${B.illo(k)}</div><figcaption>${n}<span>${d}</span></figcaption></figure>`).join(''));
+/* v2: the client's pictograms lead; the object set is redrawn as one-colour stamps in the same hand */
+const HIS = [['toll', 'Toll Gate', 'A figure carries a load through a gate.'], ['ideas', 'Fictional Ideas', 'A figure thinks under a spiral.'], ['salt', 'Salt', 'A kneeling figure offers a bowl of salt.'], ['rant', 'The Rant', 'A voice going out.'], ['weekly', 'The Broad Weekly', 'A figure holds the paper open.']];
+set('illos', HIS.map(([k, n, d], i) => `<figure><div class="art" style="background:${i % 2 ? '#462E24' : '#F3E5C2'}"><img src="../icons/${k}-${i % 2 ? 'linen' : 'java'}.svg" alt="${n}: ${d}" style="width:58%;height:auto;margin:auto;display:block"></div><figcaption>${n}<span>${d} Column pictogram, by the client.</span></figcaption></figure>`).join('')
+  + Object.entries(B.ILLOS).filter(([k]) => !['horizon', 'salt', 'tollgate', 'paper', 'bridge'].includes(k)).map(([k, [n, d]]) => `<figure><div class="art"><div style="filter:url(#stamp-java)">${B.illo(k)}</div></div><figcaption>${n}<span>${d}</span></figcaption></figure>`).join(''));
 set('convert', `<figure style="margin:0"><div class="art" style="aspect-ratio:1;background:var(--white);border:1px solid #170e0a14;display:grid;place-items:center">${B.illo('plane')}</div><div class="cap"><span>Artwork</span><span>illo('plane')</span></div></figure>
   <span class="arrow" aria-hidden="true">→</span>
   <figure style="margin:0"><div style="aspect-ratio:1;background:var(--haze);display:grid;place-items:center;padding:8%">${B.illo('plane', { sticker: true })}</div><div class="cap"><span>Sticker</span><span>{ sticker: true }</span></div></figure>
@@ -380,7 +397,12 @@ const chip = (x, y, txt, { size = 22, fg = C.ink, bg = C.harmattan } = {}) => {
   const w = txt.length * size * .62 + size * 1.2;
   return `<rect x="${x}" y="${y}" width="${w}" height="${size * 1.8}" fill="${bg}"/><text x="${x + size * .6}" y="${y + size * 1.24}" font-family="${MONO}" font-size="${size}" letter-spacing="${size * .06}" fill="${fg}">${txt}</text>`;
 };
-const ear = (W, e, c = C.harmattan) => `<path d="M${W - e} 0H${W}V${e}Z" fill="${c}" stroke="${c}" stroke-width="6" stroke-linejoin="round"/><path d="M${W - e + 3} 3L${W - 3} ${e - 3}" stroke="#1D120E" stroke-opacity=".12" stroke-width="2" stroke-linecap="round"/>`;
+let earN = 0;
+/* his folded corner: the hot gradient, or metal on Cerulean */
+const ear = (W, e, c = C.harmattan) => { const id = 'ear' + (earN++);
+  const st = c === C.lagoon ? ['#76716B', '#B9B4AE', '#F2EFEA'] : ['#8A2E1A', '#C2380F', '#F4B48A'];
+  return `<defs><linearGradient id="${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${st[0]}"/><stop offset=".45" stop-color="${st[1]}"/><stop offset="1" stop-color="${st[2]}"/></linearGradient></defs><path d="M${W - e} 0H${W}V${e}Z" fill="url(#${id})" stroke="url(#${id})" stroke-width="6" stroke-linejoin="round"/>`; };
+function lum2(h) { if (!/^#[0-9a-f]{6}/i.test(h)) return 0; const n = parseInt(h.slice(1, 7), 16); return .3 * (n >> 16) + .59 * ((n >> 8) & 255) + .11 * (n & 255); }
 
 /* X header, 1500×500. The avatar covers the lower left, so the story sits centre-right:
    a sun going down on the lagoon, with the reflection broken into slots. */

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="p-chevron-java-on-cerulean" width="40" height="28" patternUnits="userSpaceOnUse" patternTransform="scale(1)"><path d="M20 20L0 20L20 0Z" fill="#1D120E"/><path d="M20 20L20 0L40 20Z" fill="#1D120E"/><rect x="0" y="22" width="40" height="3" fill="#1D120E"/></pattern></defs><rect width="800" height="480" fill="#A4BCD4"/><rect width="800" height="480" fill="url(#p-chevron-java-on-cerulean)"/></svg>

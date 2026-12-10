@@ -12,6 +12,8 @@
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="stamp-java" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 .114 0 0 0 0 .071 0 0 0 0 .055 -.3 -.59 -.11 0 1" result="l"/><feComposite in="l" in2="SourceAlpha" operator="in" result="m"/><feComponentTransfer in="m"><feFuncA type="discrete" tableValues="0 1 1"/></feComponentTransfer></filter>
+  <filter id="stamp-linen" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 .796 0 0 0 0 .773 0 0 0 0 .729 -.3 -.59 -.11 0 1" result="l"/><feComposite in="l" in2="SourceAlpha" operator="in" result="m"/><feComponentTransfer in="m"><feFuncA type="discrete" tableValues="0 1 1"/></feComponentTransfer></filter>
   <filter id="duo-harm" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".114 .76 .957 .953"/><feFuncG type="table" tableValues=".071 .22 .706 .898"/><feFuncB type="table" tableValues=".055 .059 .541 .761"/></feComponentTransfer></filter>
   <filter id="duo-night" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".114 .286 .643 .953"/><feFuncG type="table" tableValues=".071 .043 .737 .898"/><feFuncB type="table" tableValues=".055 .047 .831 .761"/></feComponentTransfer></filter>
   <filter id="warm-grade" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".55"/><feColorMatrix type="matrix" values="1.08 .04 0 0 .02 0 .96 0 0 .005 0 0 .82 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent="1.05" amplitude="1" offset="0"/><feFuncB type="linear" slope=".92" intercept=".03"/></feComponentTransfer></filter>
@@ -24,7 +26,7 @@
 </nav>
 
 <!-- HERO: the Soli frame -->
-<header id="top" class="hero surface drift">
+<header id="top" class="hero surface foil drift">
   <div class="gridlines" id="grid"></div>
   <div class="bar">
     <span class="tag">BRAND BOOK 01</span>
@@ -64,7 +66,7 @@
 </div></section>
 
 <!-- SYSTEM -->
-<section id="system" class="band ink"><div class="wrap">
+<section id="system" class="band ink java"><div class="wrap">
   <div class="head"><div class="folio"><span>Brand architecture</span><span>p. 03</span></div>
     <h2>One parent, two brands, room for projects.</h2>
     <p>The Broad Media is the registered parent and never faces the audience. The Broad publishes. The Broad Studio serves clients. Projects keep their own names and carry the endorsement tag.</p>
@@ -114,7 +116,7 @@
 </div></section>
 
 <!-- IN THE WORLD -->
-<section id="world" class="band white"><div class="wrap">
+<section id="world" class="band ink soil"><div class="wrap">
   <div class="head"><div class="folio"><span>Logo in use</span><span>p. 05</span></div>
     <h2>Out in the street.</h2>
     <p>The mark is built to be read from across a road: one heavy silhouette in its pen loop, a single Cerulean slot. On posters it sits on a field, a texture or a photograph graded to the palette, and one word in the headline gets the loop.</p>
@@ -132,7 +134,7 @@
 </div></section>
 
 <!-- COLUMNS -->
-<section id="columns" class="band graphite"><div class="wrap">
+<section id="columns" class="band ink lat"><div class="wrap">
   <div class="head"><div class="folio"><span>Columns</span><span>p. 06</span></div>
     <h2>Every column gets a name, a number and a motif.</h2>
     <p>Columns are told apart by their motif, number and gradient, never by a new colour. Read in order, they make one argument: the walls, what could be built anyway, the people building, and the voice that holds it together.</p>
@@ -141,7 +143,7 @@
 </div></section>
 
 <!-- COLOUR -->
-<section id="colour" class="band white"><div class="wrap">
+<section id="colour" class="band haze"><div class="wrap">
   <div class="head"><div class="folio"><span>Colour</span><span>p. 07</span></div>
     <h2>Earth, dusk and one cool note.</h2>
     <p>Twelve colours in three groups. Earth (Java, Soil, Sceptre) sets the dark grounds. Dusk (Laterite, Harmattan, Haze) carries the fields and the energy. Paper (Bone, Transparent Yellow, Linen) holds the reading. Cerulean is the one cool note: the slot, a live dot, the number that matters.</p>
@@ -151,7 +153,7 @@
   <p class="small" style="margin-top:8px">Usage across a typical spread: Bone 30, Java 22, Harmattan 16, Sceptre 12, Soil 8, Haze 6, Linen 4, Cerulean 2.</p>
   <h3 style="margin:56px 0 18px">Four fields, each with a job</h3>
   <div class="g4" id="gradients"></div>
-  <p class="small" style="margin-top:16px">Gradients are light, not pictures. There is no sun and no horizon: each field is a soft diagonal sweep of three palette colours, lit by two blooms, with film grain over it.</p>
+  <p class="small" style="margin-top:16px">Gradients are light, not pictures. There is no sun and no horizon: each field is a flat sweep of palette colours, top to bottom, exactly as the client set them, with fine grain over it.</p>
   <div class="pairs" id="pairs"></div>
   <h3 style="margin:56px 0 8px">Tested on dark video and light reading</h3>
   <p class="small" style="margin:0 0 20px;max-width:62ch">The brief asked for both. On video, Bone and Transparent Yellow carry type and Cerulean stays in the slot. On the page, Java sets the text, Laterite marks links and tags; Harmattan never sets body copy on Bone.</p>
@@ -192,6 +194,8 @@
     <p>The mark has two parts: the fold, a half-square triangle, and the slot, a letterbox bar. Every motif is built from those two. Half-square triangles are also the root unit of adire, aso-oke and kente, so the patterns read as West African cloth without borrowing anyone's symbols, and they use no religious imagery.</p>
   </div>
   <div class="g4" id="patterns"></div>
+  <h3 style="margin:clamp(28px,4vw,48px) 0 6px">Six colourways</h3><p class="small" style="margin:0 0 16px;max-width:62ch">Every motif comes in the client's six pairs, and only these. Flat fields come first; a pattern is the second ground. SVG files for all 8 motifs × 6 colourways, plus black and white overlays, are in v2/patterns.</p>
+  <div class="g3" id="ways"></div>
   <div class="g3" style="margin-top:40px">
     <div><div class="tile surface warm eared" style="aspect-ratio:4/3;--e:clamp(40px,6vw,80px)"><span class="ear"></span></div><div class="cap"><span>The dog-ear</span><span>Every card, thumbnail and cover</span></div></div>
     <div><div class="tile t-harm" style="aspect-ratio:4/3;padding:0" id="foldband"></div><div class="cap"><span>Fold band</span><span>Spines, tape, borders</span></div></div>
@@ -228,7 +232,7 @@
 </div></section>
 
 <!-- VIDEO -->
-<section id="video" class="band ink"><div class="wrap">
+<section id="video" class="band ink night"><div class="wrap">
   <div class="head"><div class="folio"><span>YouTube system</span><span>p. 11</span></div>
     <h2>Recognisable before the title is read.</h2>
     <p>Every thumbnail uses the same five parts in the same places: a column tag with the Cerulean slot at top left, a headline set low, a halftone subject on the right, the mark at bottom right, and the dog-eared corner. A column changes only its tag, its gradient and the motif strip down the left edge.</p>
@@ -300,7 +304,7 @@
 </div></section>
 
 <!-- MERCH -->
-<section id="merch" class="band paper"><div class="wrap">
+<section id="merch" class="band haze"><div class="wrap">
   <div class="head"><div class="folio"><span>Merchandise</span><span>p. 13</span></div>
     <h2>Things a reader would actually carry.</h2>
     <p>Merch follows the same rules as the page: Java, Sceptre and Transparent Yellow, one Cerulean detail, the logo in its loop and one looped word. It is made for contributors, guests on Salt, and readers who show up.</p>
@@ -312,8 +316,8 @@
 <!-- ILLUSTRATION -->
 <section id="illustration" class="band paper"><div class="wrap">
   <div class="head"><div class="folio"><span>Illustration</span><span>p. 14</span></div>
-    <h2>Cut paper, drawn with the mark's grammar.</h2>
-    <p>Every illustration is built from flat sheets of bone, ink and harmattan. Corners fold at 45° to show the reverse, openings are slots, and there is one Cerulean accent. Each one works as a website spot illustration, a social sticker and a die-cut print sticker from the same file.</p>
+    <h2>One colour, one hand.</h2>
+    <p>The client's five column pictograms lead: one figure per column, drawn in a single colour with round ends, Java on light grounds and Linen on dark. The object set below is redrawn in the same hand, as one-colour stamps, so a danfo or a passport sits beside a figure without changing voice.</p>
   </div>
   <div class="illos" id="illos"></div>
   <h3 style="margin:56px 0 8px">One file, three uses</h3>
@@ -336,7 +340,7 @@
 </div></section>
 
 <!-- MOTION -->
-<section id="motion" class="band ink"><div class="wrap">
+<section id="motion" class="band ink java"><div class="wrap">
   <div class="head"><div class="folio"><span>Motion</span><span>p. 16</span></div>
     <h2>Things fold. Nothing bounces.</h2>
     <p>The signature move is the fold-in: a horizon draws across the frame, a strip folds itself into the B piece by piece, and the horizon settles into the slot. Everything else is a smaller version of that: slots slide open, headlines blur in, grids draw themselves. All motion uses one decelerating curve, and exits run about a third faster than entrances.</p>
