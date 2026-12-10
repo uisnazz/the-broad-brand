@@ -530,3 +530,11 @@ body{font-weight:500}
 .band.java{background:#1D120E;color:#F7F1EA}
 .band.lat .small,.band.night .small,.band.soil .small,.band.java .small{color:#F4B48A}
 .illos .art>div{width:100%;height:100%;display:grid;place-items:center}
+
+/* the pen loop on HTML headlines */
+.lw{position:relative;white-space:nowrap;--loop:#C2380F}
+.lw svg{position:absolute;left:-9%;top:-22%;width:118%;height:140%;overflow:visible;pointer-events:none}
+.lw path{fill:none;stroke:var(--loop);stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ink .lw,.graphite .lw,.night .lw,.soil .lw,.java .lw,.hero .lw,.thumb .lw,.tc .lw{--loop:#F4B48A}
+.lat .lw{--loop:#F3E5C2}
+h2 .lw path{stroke-width:3}

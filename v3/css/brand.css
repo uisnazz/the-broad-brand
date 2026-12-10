@@ -1,0 +1,82 @@
+/* The Broad: shared brand styles for the brandbook, reading pages and artwork templates.
+   EDIT HERE FIRST. Every colour and font in the system is a variable in :root below.
+   Change a value once and every page and template follows. One family: Raleway. */
+@font-face{font-family:Raleway;src:url(../assets/fonts/Raleway-Variable.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:Raleway;src:url(../assets/fonts/Raleway-Italic-Variable.ttf) format("truetype");font-weight:100 900;font-style:italic;font-display:swap}
+
+html{font-variant-numeric:lining-nums}
+:root{
+  --bone:#F7F1EA;--harmattan:#EF6A24;--laterite:#C2380F;--haze:#F4B48A;--sceptre:#490B0C;--cerulean:#A4BCD4;
+  --soil:#462E24;--java:#1D120E;--yellow:#F3E5C2;--linen:#CBC5BA;--soli:#9C9A97;--black:#111111;--white:#FFFFFF;
+  --head:Raleway,"Helvetica Neue",Arial,sans-serif;--logo:Raleway,sans-serif;--tag:Raleway,"Helvetica Neue",Arial,sans-serif;
+  --label:Raleway,"Helvetica Neue",Arial,sans-serif;  /* labels: Raleway 600, spaced capitals */
+  --body:Raleway,"Helvetica Neue",Arial,sans-serif;  /* one family: Raleway 800 for headlines, 500 for reading */
+  --metal:linear-gradient(45deg,#76716B 0%,#B9B4AE 48%,#F2EFEA 100%);
+  --ear-hot:linear-gradient(45deg,#8A2E1A 0%,#C2380F 40%,#F4B48A 100%);
+  --dusk:linear-gradient(180deg,#C2380F 0%,#EF6A24 55%,#F4B48A 100%);
+  --noon:linear-gradient(180deg,#F4B48A 0%,#F7F1EA 100%);
+  --night:linear-gradient(180deg,#1D120E 0%,#3A0A0B 70%,#490B0C 100%);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+
+/* Headlines: Raleway 800, tight */
+.hl{font-family:var(--head);font-weight:800;letter-spacing:-.03em;line-height:.95}
+.label{font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.tag{font-family:var(--tag);font-weight:500;letter-spacing:.005em}
+
+/* Flat grounds with grain (the default) */
+.g-bone{background:var(--bone);color:var(--java)}
+.g-harm{background:var(--harmattan);color:var(--java)}
+.g-lat{background:var(--laterite);color:var(--bone)}
+.g-haze{background:var(--haze);color:var(--java)}
+.g-sce{background:var(--sceptre);color:var(--bone)}
+.g-cer{background:var(--cerulean);color:var(--java)}
+.g-soil{background:var(--soil);color:var(--bone)}
+.g-java{background:var(--java);color:var(--bone)}
+.g-dusk{background:var(--dusk);color:var(--bone)}
+.g-noon{background:var(--noon);color:var(--java)}
+.g-night{background:var(--night);color:var(--bone)}
+
+/* Textures: for moments only (covers, the B, posters, merch) */
+.tx-foil{background:#1D120E url(../assets/textures/foil-java.jpg) center/cover}
+.tx-walnut{background:#1D120E url(../assets/textures/wood-java.jpg) center/cover}
+.tx-concrete{background:#9C9A97 url(../assets/textures/concrete-grey.jpg) center/cover}
+.tx-concrete-java{background:#1D120E url(../assets/textures/concrete-java.jpg) center/cover}
+.tx-concrete-sceptre{background:#490B0C url(../assets/textures/concrete-sceptre.jpg) center/cover}
+.tx-dusty{background:#5A2421 url(../assets/textures/sceptre-dusty.jpg) center/cover}
+.tx-crumpled{background:#490B0C url(../assets/textures/crumpled-sceptre.jpg) center/cover}
+.tx-earth{background:#7A3A22 url(../assets/textures/earth-laterite.jpg) center/cover}
+.tx-soil{background:#2A1A12 url(../assets/textures/earth-soil.jpg) center/cover}
+.tx-grid{background:#F3E5C2 url(../assets/textures/grid-paper.jpg) center/cover}
+.tx-grid-cerulean{background:#A4BCD4 url(../assets/textures/grid-paper-cerulean.jpg) center/cover}
+.tx-half-dark{background:#1D120E url(../assets/textures/halftone-yellow-on-java.jpg) center/cover}
+.tx-news{background:#D9D2C4 url(../assets/textures/newsprint-linen.jpg) center/cover}
+.tx-news-dark{background:#4A3F38 url(../assets/textures/newsprint-java.jpg) center/cover}
+.tx-brick-brown{background:#462E24 url(../assets/textures/brick-soil.jpg) center/cover}
+.tx-brick-red{background:#490B0C url(../assets/textures/brick-sceptre.jpg) center/cover}
+.tx-stone{background:#F3E5C2 url(../assets/textures/stone-yellow.jpg) center/cover}
+
+/* Pattern overlays: one of Juwon's motifs over a field, at 6 to 14 percent */
+.pat{position:absolute;inset:0;pointer-events:none;background-size:cover;background-position:center}
+
+/* Film grain over flat fields */
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;z-index:1;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+
+/* The sun disc of the dusk gradient: a haze circle low in the frame */
+.disc{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFE4CC 0%,#F4B48A 60%,rgba(244,180,138,.85) 100%)}
+
+/* The dog-ear: top-right corner folded over, reverse showing.
+   .eared uses the hot reverse (laterite to haze); add .metal for the grey reverse on dark or concrete cards. */
+.eared{--e:56px;position:relative;clip-path:polygon(0 0,calc(100% - var(--e)) 0,100% var(--e),100% 100%,0 100%)}
+.eared>.ear{position:absolute;right:0;top:0;width:var(--e);height:var(--e);background:var(--ear-hot);
+  clip-path:polygon(0 0,100% 100%,0 100%);z-index:20;pointer-events:none}
+.eared.metal>.ear{background:var(--metal)}
+
+/* The loop around one key word */
+.lw{position:relative;display:inline-block;white-space:nowrap}
+.lw>svg{position:absolute;left:-0.24em;top:-0.14em;width:calc(100% + 0.48em);height:calc(100% + 0.28em);overflow:visible;pointer-events:none}
+
+/* Column tag: a solid label block, top left of every card */
+.ctag{display:inline-flex;align-items:center;gap:10px;background:var(--java);color:var(--bone);font-family:var(--head);font-weight:800;letter-spacing:.02em;text-transform:uppercase;padding:.45em .7em;line-height:1}
+.ctag i{display:inline-block;width:2.2em;height:.42em;border-radius:.21em;background:var(--cerulean)}

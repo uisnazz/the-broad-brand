@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="p-ideas-java-on-cerulean" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="scale(1)"><path d="M0 .5H40M.5 0V40" stroke="#1D120E" stroke-width="1" opacity=".45"/><path d="M20 15v10M15 20h10" stroke="#1D120E" stroke-width="1.5"/></pattern></defs><rect width="800" height="480" fill="#A4BCD4"/><rect width="800" height="480" fill="url(#p-ideas-java-on-cerulean)"/></svg>

@@ -13,7 +13,7 @@ const B = window.BROAD, C = B.C;
   const way = (o) => {
     const c = o.color || '#1D120E', a = c.length > 7 ? c.slice(7) : '';
     if (o.bg && o.bg !== 'none' && /^#/.test(o.bg)) { const w = WAYS.reduce((m, p) => dist(p[1], o.bg) < dist(m[1], o.bg) ? p : m); return { ...o, color: w[0], bg: w[1] }; }
-    return { ...o, color: (lum(c.slice(0, 7)) > 128 ? '#F3E5C2' : '#1D120E') + a };
+    return o; /* no ground: a tonal overlay on a field, keep its colour */
   };
   B.WAYS = WAYS;
   B.pattern = (id, o0 = {}) => {
@@ -116,8 +116,8 @@ const grounds = [
   ['t-ink', { fill: C.paper }, 'Soil', 'Bone sheet, linen fold', ''],
   ['t-paper', { fill: C.ink }, 'Bone', 'Ink sheet, harmattan reverse', ''],
   ['surface', { fill: C.paper }, 'Dusk', 'The field, with grain', `<div class="tape">${B.pattern('chevron', { color: C.oxblood, bg: C.haze, w: 400, h: 26 })}</div>`],
-  ['t-harm', { fill: C.ink, back: 'warm-dark', slot: C.lagoon }, 'Harmattan', 'Java sheet on a tonal fold weave', patbg('weave', '#E35F1E', 'none', 1.3)],
-  ['t-lagoon', { fill: C.paper, slot: C.ink }, 'Cerulean', 'Studio frames, blueprint ground', patbg('ideas', '#8AA4BF', 'none', 1.2)]
+  ['t-harm', { fill: C.ink, back: 'warm-dark', slot: C.lagoon }, 'Harmattan', 'Java on a tonal fold weave', patbg('weave', '#E8631F', 'none', 1.3)],
+  ['t-lagoon', { fill: C.ink, slot: C.paper }, 'Cerulean', 'Java on Cerulean, tonal blueprint', patbg('ideas', '#93AECA', 'none', 1.2)]
 ];
 set('grounds', grounds.map(([cls, o, n, d, extra]) => `<div><div class="tile sq ${cls}">${extra}<div class="lk">${B.lockup({ kind: 'stacked', ...o })}</div></div><div class="cap"><span>${n}</span><span>${d}</span></div></div>`).join(''));
 set('clear', B.lockup({}));
@@ -392,7 +392,9 @@ const SANS = `-apple-system,'Helvetica Neue',Arial,sans-serif`;
 const MONO = `Raleway,sans-serif`;
 const RAL = `Raleway,sans-serif`;
 const ph = (id, x, y, w, h, f, pos = 'xMidYMid slice') => `<image href="${PH(id)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="${pos}" filter="url(#${f})"/>`;
-const avatar = (bg = C.ink, fg = C.yellow, s = .62) => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/><g transform="translate(4 4) scale(.511)">${B.loopMark({ front: fg, back: fg === C.ink ? 'warm' : 'warm-dark', slot: C.lagoon }, fg, 3.4)}</g></svg>`;
+const avatar = (bg, fg = C.yellow, s = .62) => bg === undefined
+  ? `<svg viewBox="0 0 100 100" aria-hidden="true"><image href="../tex/concrete-grey.jpg" width="100" height="100" preserveAspectRatio="xMidYMid slice"/><rect width="100" height="100" fill="#000" opacity=".06"/><g transform="translate(4 4) scale(.511)">${B.loopMark({ front: '#111111', back: 'warm', slot: C.linen }, '#111111', 3.4)}</g></svg>`
+  : `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/><g transform="translate(4 4) scale(.511)">${B.loopMark({ front: fg, back: fg === C.ink ? 'warm' : 'warm-dark', slot: C.lagoon }, fg, 3.4)}</g></svg>`;
 const chip = (x, y, txt, { size = 22, fg = C.ink, bg = C.harmattan } = {}) => {
   const w = txt.length * size * .62 + size * 1.2;
   return `<rect x="${x}" y="${y}" width="${w}" height="${size * 1.8}" fill="${bg}"/><text x="${x + size * .6}" y="${y + size * 1.24}" font-family="${MONO}" font-size="${size}" letter-spacing="${size * .06}" fill="${fg}">${txt}</text>`;
@@ -407,6 +409,16 @@ function lum2(h) { if (!/^#[0-9a-f]{6}/i.test(h)) return 0; const n = parseInt(h
 /* X header, 1500×500. The avatar covers the lower left, so the story sits centre-right:
    a sun going down on the lagoon, with the reflection broken into slots. */
 const V2 = window.BV2, K2 = V2.K;
+/* Foil: the header live on X today. Dark foil, the glass wordmark with the line beside it, the five topics under it. */
+const foilBanner = (k = 0, W = 1500, H = 500) => `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <image href="../tex/foil-java.jpg" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/><rect width="${W}" height="${H}" fill="#1D120E" opacity=".25"/>
+  ${V2.wordmark(W / 2 - 400, H / 2 - 175, 400, { fill: K2.yellow, glass: true, lw: 2.2 })}
+  <line x1="${W / 2 + 30}" y1="${H / 2 - 60}" x2="${W / 2 + 30}" y2="${H / 2 + 8}" stroke="${K2.linen}" stroke-width="2" opacity=".7"/>
+  <text x="${W / 2 + 56}" y="${H / 2 - 30}" font-family="${RAL}" font-weight="500" font-size="34" fill="${K2.linen}">new media for</text>
+  <text x="${W / 2 + 56}" y="${H / 2 + 10}" font-family="${RAL}" font-weight="500" font-size="34" fill="${K2.linen}">the first continent</text>
+  <text x="${W / 2}" y="${H / 2 + 110}" text-anchor="middle" font-family="${RAL}" font-weight="600" font-size="19" letter-spacing="2.5" fill="${K2.linen}" opacity=".9">culture   ·   society   ·   geopolitics   ·   ideas   ·   markets</text>
+</svg>`;
+
 /* X header: Ember field, soft light, one word looped. The B in its loop sits right. */
 function xHeader() {
   return `<svg viewBox="0 0 1500 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${V2.field('ember', 0, 0, 1500, 500)}${V2.grain(1500, 500, .5, 1)}
@@ -454,10 +466,10 @@ const xMedia = `<svg viewBox="0 0 1200 675" aria-hidden="true">
   ${B.pm(C.paper, 960, 560, .7, { back: 'warm-dark', slot: C.lagoon })}
 </svg>`;
 
-set('xprofile', `<div class="xp-h">${xHeader()}</div>
+set('xprofile', `<div class="xp-h">${foilBanner('p')}</div>
   <div class="xp-b"><div class="xp-av">${avatar()}</div><span class="xp-f">Follow</span>
     <b class="xp-n">The Broad</b><span class="xp-u">@thebroadlive</span>
-    <p>Essays, film and data on how Africans live, move and pay. Toll Gate · Salt · The Rant · Fictional Ideas. The Weekly lands every Monday.</p>
+    <p>Independent new media for the first continent &amp; its inhabitants.</p>
     <span class="xp-m">Lagos, Nigeria · thebroad.live · Joined 2026</span>
     <span class="xp-m"><b>412</b> Following&nbsp;&nbsp;<b>48.2K</b> Followers</span>
     <nav><span class="on">Posts</span><span>Replies</span><span>Media</span><span>Likes</span></nav></div>
@@ -577,6 +589,7 @@ const lagoonBanner = (k = 0) => bsvg(`${ph(37405043, 0, 0, BW, BH, 'duo-night', 
     <text x="1430" y="262" text-anchor="end" font-family="${MONO}" font-size="19" letter-spacing="5" fill="${C.haze}">LAGOS · LONDON · NEW YORK</text>
     ${B.pm(C.paper, 1330, 320, 1, { back: 'warm-dark', slot: C.lagoon })}`);
 const BANNERS = [
+  ['Foil', 'Live on X now. The glass wordmark, the line, the five topics', foilBanner('b')],
   ['Ember', 'The default. Read the whole continent', xHeader()],
   ['Dusk', 'The street poster, as a header', readBanner('b')],
   ['Pattern wall', 'Fold weave, ink plate, lockup', bsvg(`<rect width="${BW}" height="${BH}" fill="${C.harmattan}"/>
@@ -613,10 +626,10 @@ const ytStrip = (k = 0) => `<svg viewBox="0 0 1550 250" preserveAspectRatio="xMi
   <text font-family="${RAL}" font-weight="800" font-size="96" letter-spacing="-4" fill="${C.paper}"><tspan x="60" y="132">Read the </tspan><tspan data-loop="${K2.java},5">whole</tspan><tspan> continent.</tspan></text>
   <text x="64" y="206" font-family="${RAL}" font-weight="600" font-size="16" letter-spacing="4" fill="${K2.java}">NEW FILMS EVERY FRIDAY · SALT · THE RANT</text>
   ${V2.loopB(1330, 22, 200, { fill: K2.java, slot: K2.cer, loop: K2.java, lw: 3 })}</svg>`;
-const xUse = `<div class="xp"><div class="xp-h">${readBanner('x')}</div>
+const xUse = `<div class="xp"><div class="xp-h">${foilBanner('x')}</div>
   <div class="xp-b"><div class="xp-av">${avatar()}</div><span class="xp-f">Follow</span>
     <b class="xp-n">The Broad</b><span class="xp-u">@thebroadlive</span>
-    <p>Essays, film and data on how Africans live, move and pay. The Weekly lands every Monday.</p>
+    <p>Independent new media for the first continent &amp; its inhabitants.</p>
     <span class="xp-m">Lagos, Nigeria · thebroad.live</span>
     <nav><span class="on">Posts</span><span>Replies</span><span>Media</span></nav></div></div>`;
 const liUse = `<div class="li"><div class="li-h">${lagoonBanner('l')}</div>
@@ -638,7 +651,7 @@ const nlUse = `<div class="nl"><div class="nl-top"><div class="nl-av">${avatar(C
     <h4>The week the queue got longer</h4>
     <p>Good morning. This week Toll Gate costs one visa application from Lagos, line by line, and Salt goes to Aba to meet the people building without an audience.</p>
     <i class="nl-btn">Read the full issue</i></div></div>`;
-set('bnruse', [[xUse, 'X header', 'Dusk · 1500×500'], [liUse, 'LinkedIn page', 'Night grade · 1584×396'], [ytUse, 'YouTube channel', 'Dusk · 2560×1440, safe area 1546×423'], [nlUse, 'Newsletter header', 'Night grade · 1200×400']].map(([h, n, d]) => `<div>${h}<div class="cap"><span>${n}</span><span>${d}</span></div></div>`).join(''));
+set('bnruse', [[xUse, 'X header', 'Foil · 1500×500'], [liUse, 'LinkedIn page', 'Night grade · 1584×396'], [ytUse, 'YouTube channel', 'Dusk · 2560×1440, safe area 1546×423'], [nlUse, 'Newsletter header', 'Night grade · 1200×400']].map(([h, n, d]) => `<div>${h}<div class="cap"><span>${n}</span><span>${d}</span></div></div>`).join(''));
 
 /* ── SOCIAL POST SETS: an essay carousel, Stories, one post per column.
    Same frame everywhere: column tag top left, folio, the mark as the full stop, the folded corner. ── */
@@ -972,7 +985,31 @@ window.BPRINT = { at, sunPanel, patB, PT, PMT, shelterPoster, lightboxPoster, du
 
 /* v2: draw the pen loops once fonts and layout settle */
 (function () {
-  const run = () => { document.querySelectorAll('[data-loop]:not([data-looped])').forEach((el) => {}); window.BV2.drawLoops(document); document.querySelectorAll('[data-loop]').forEach((el) => { el.dataset.looped = 1; el.removeAttribute('data-loop'); }); };
+  const pick = (txt) => { const w = txt.split(/\s+/).map((x) => x.replace(/[^A-Za-z\u00C0-\u024F'-]/g, '')).filter((x) => x.length >= 4 && !/^(that|this|with|from|into|than|what|your|their|they|have|were|when|where|about)$/i.test(x)); return w.sort((a, b) => b.length - a.length)[0]; };
+  const lum = (c) => { const m = /^#?([0-9a-f]{6})/i.exec(c || ''); if (!m) { const r = /rgb\((\d+), (\d+), (\d+)/.exec(c || ''); return r ? .3 * r[1] + .59 * r[2] + .11 * r[3] : 0; } const n = parseInt(m[1], 16); return .3 * (n >> 16) + .59 * ((n >> 8) & 255) + .11 * (n & 255); };
+  /* the rule, everywhere: in every headline one key word gets the pen loop */
+  const autoSvg = () => document.querySelectorAll('svg').forEach((svg) => {
+    if (svg.querySelector('[data-loop]') || svg.closest('[data-noloop], .illos, .stk, #anatomy, nav')) return;
+    const heads = [...svg.querySelectorAll('text')].filter((t) => (t.getAttribute('font-weight') === '800' || getComputedStyle(t).fontWeight === '800') && t.getBoundingClientRect().height >= 12 && !t.querySelector('tspan[data-loop]'));
+    if (!heads.length) return;
+    const t = heads[heads.length - 1];
+    const node = [...t.childNodes].concat([...t.querySelectorAll('tspan')].flatMap((x) => [...x.childNodes])).filter((n) => n.nodeType === 3 && pick(n.textContent)).pop();
+    if (!node) return;
+    const w = pick(node.textContent), i = node.textContent.lastIndexOf(w);
+    const after = node.splitText(i); after.splitText(w.length);
+    const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); after.replaceWith(ts); ts.appendChild(after);
+    const fill = t.getAttribute('fill') || (t.querySelector('tspan[fill]') || {}).getAttribute?.('fill') || '#1D120E';
+    ts.dataset.loop = `${lum(fill) > 128 ? '#F4B48A' : '#C2380F'},${Math.max(1.6, t.getBoundingClientRect().height / (t.querySelectorAll('tspan[x]').length || 1) * .05).toFixed(1)}`;
+  });
+  const autoHtml = () => document.querySelectorAll('.head h2, .ph h2, h4, .bnr h3').forEach((h) => {
+    if (h.querySelector('.lw') || h.closest('[data-noloop], nav, footer')) return;
+    const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let n, last = null; while ((n = walker.nextNode())) if (pick(n.textContent)) last = n;
+    if (!last) return;
+    const w = pick(last.textContent), i = last.textContent.lastIndexOf(w), mid = last.splitText(i); mid.splitText(w.length);
+    const sp = document.createElement('span'); sp.className = 'lw'; mid.replaceWith(sp); sp.appendChild(mid);
+    sp.insertAdjacentHTML('beforeend', `<svg aria-hidden="true" viewBox="34 22 250 138" preserveAspectRatio="none"><path d="${window.BV2.WLOOP}"/></svg>`);
+  });
+  const run = () => { autoHtml(); autoSvg(); window.BV2.drawLoops(document); document.querySelectorAll('[data-loop]').forEach((el) => { el.dataset.looped = 1; el.removeAttribute('data-loop'); }); };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(run));
 })();
 
@@ -980,7 +1017,7 @@ window.BPRINT = { at, sunPanel, patB, PT, PMT, shelterPoster, lightboxPoster, du
 (function () {
   const h = document.getElementById('title'); if (!h) return;
   h.style.position = 'relative'; h.style.display = 'inline-block';
-  h.insertAdjacentHTML('beforeend', `<svg aria-hidden="true" viewBox="0 0 300 180" preserveAspectRatio="none" style="position:absolute;left:-7%;top:-48%;width:114%;height:196%;pointer-events:none;overflow:visible"><path d="${window.BV2.WLOOP}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`);
+  h.insertAdjacentHTML('beforeend', `<svg aria-hidden="true" viewBox="34 22 250 138" preserveAspectRatio="none" style="position:absolute;left:-9%;top:-30%;width:118%;height:150%;pointer-events:none;overflow:visible"><path d="${window.BV2.WLOOP}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`);
 })();
 /* review helper: ?only=<section id> shows just that section */
 (function () { const o = new URLSearchParams(location.search).get('only'); if (!o) return; document.querySelectorAll('body > section, body > header').forEach((s) => { if (s.id !== o) s.style.display = 'none'; }); })();
