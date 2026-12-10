@@ -115,5 +115,41 @@ def main():
     save(screen(photo("pexels-6278755.jpg"), story, (300, 270, 850, 1430), mask_thr=235, glass=0.12), "m-phone-story.jpg", folder=os.path.join(ROOT, "assets/social"))
 
 
+
+def find_coeffs(dst, src):
+    """Perspective coefficients mapping output quad dst to source rect src (PIL's convention)."""
+    m = []
+    for (x, y), (X, Y) in zip(dst, src):
+        m.append([x, y, 1, 0, 0, 0, -X * x, -X * y])
+        m.append([0, 0, 0, x, y, 1, -Y * x, -Y * y])
+    A = np.array(m, float)
+    B = np.array(src, float).reshape(8)
+    return np.linalg.solve(A, B).tolist()
+
+
+def card_in_holder(base, card, quad, radius=14):
+    """A card behind clear plastic: warped to the holder's inner window, the plastic's sheen kept on top."""
+    W, H = base.size
+    cw, ch = card.size
+    c = find_coeffs(quad, [(0, 0), (cw, 0), (cw, ch), (0, ch)])
+    warped = card.convert("RGB").transform((W, H), Image.PERSPECTIVE, c, Image.BICUBIC)
+    mask = Image.new("L", (cw, ch), 0)
+    from PIL import ImageDraw
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, cw - 1, ch - 1), radius * cw // 400, fill=255)
+    mask = mask.transform((W, H), Image.PERSPECTIVE, c, Image.BICUBIC).filter(ImageFilter.GaussianBlur(1))
+    P = np.asarray(base).astype(float) / 255
+    A = np.asarray(warped).astype(float) / 255
+    L = P.mean(2)
+    sheen = np.clip(L - nd.gaussian_filter(L, 12), 0, 1)[..., None] * 1.6   # the plastic's rim and glints
+    shade = nd.gaussian_filter(L, 25)[..., None]
+    shade = shade / np.median(shade[np.asarray(mask) > 128])
+    A = np.clip(A * np.clip(shade, .85, 1.08) * 0.96 + sheen + 0.03, 0, 1)
+    al = (np.asarray(mask).astype(float) / 255)[..., None]
+    return Image.fromarray((np.clip(P * (1 - al) + A * al, 0, 1) * 255).astype("uint8"))
+
+
+HOLDER = [(347, 893), (748, 907), (741, 1543), (322, 1531)]
 if __name__ == "__main__":
     main()
+    for n in ("press", "crew"):
+        save(card_in_holder(photo("pexels-7319158.jpg"), Image.open(os.path.join(OUT, f"x-card-{n}.jpg")), HOLDER), f"m-badge-{n}.jpg")
