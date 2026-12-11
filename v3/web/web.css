@@ -257,3 +257,38 @@ body.menu-open{overflow:hidden}
 @media(max-width:640px){.scroll-cue{display:none}}
 .still *{transition:none!important;animation:none!important}
 @media(max-width:640px){.hero-full{min-height:clamp(500px,68svh,600px)}.hero-copy{padding-bottom:34px}.hero-copy h1{margin-top:16px}}
+
+/* ---------------- v3: bolder scroll motion ---------------- */
+/* headlines rise word by word out of a mask */
+.sw-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.sw-w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease);transition-delay:calc(var(--w)*60ms)}
+.split.in-view .sw-w>span{transform:none}
+.split .lw{overflow:visible}
+/* section rules draw from the left */
+.sec-h{border-top:0;position:relative}
+.sec-h:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease)}
+.sec-h.in-view:before{transform:scaleX(1)}
+/* images settle from a slight zoom as they unfold */
+.unfold>img:not(.para){transform:scale(1.14);transition:transform 1.4s var(--ease)}
+.unfold.in-view>img:not(.para){transform:scale(1)}
+.card:hover .unfold.in-view>img{transform:scale(1.04)}
+/* cards rise with a slight tilt */
+.colcard.rv,.svc.rv{transform:translateY(60px) rotate(-2.5deg)}
+.colcard.rv.in-view,.svc.rv.in-view{transform:none}
+.colcard.rv.in-view:hover{transform:translateY(-6px)}
+/* big footer wordmark slides up letter by letter */
+.bigmark span{display:inline-block;transform:translateY(60%);opacity:0;transition:transform 1s var(--ease),opacity 1s var(--ease);transition-delay:calc(var(--l)*45ms)}
+.bigmark.in-view span{transform:none;opacity:1}
+/* scroll-linked pieces get their values from motion.js */
+.bm-b{transition:none}
+.bm-b:not(.in-view){transform:none}
+.col-ico{will-change:transform}
+/* page progress line on every page */
+.pline{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--harmattan);z-index:70;pointer-events:none}
+body.studio .pline{background:var(--java)}
+@media(prefers-reduced-motion:reduce){
+  .sw-w>span,.bigmark span{transform:none!important;opacity:1!important}
+  .sec-h:before{transform:none}
+  .unfold>img{transform:none!important}
+  .colcard.rv,.svc.rv{transform:none}
+}
