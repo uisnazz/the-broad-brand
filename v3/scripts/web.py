@@ -101,7 +101,6 @@ def sponsor(where):
 
 # ------------------------------------------------------------------ Home
 home = head("The Broad · new media for the first continent", "The Broad home page design: lead story, columns, video, essays, sponsor slot and the Weekly.", on="") + f"""
-<div class="ticker" aria-hidden="true"><div>{"".join(f"<span>{n}</span>" for n,*_ in COLS*2)}{"".join(f"<span>{n}</span>" for n,*_ in COLS*2)}</div></div>
 <section class="hero-full"><img class="para" src="{A}imagery/graded/pexels-36743658-harmattan.jpg" alt="A walker on a bridge over the Lagos lagoon"><div class="shade"></div><div class="grain"></div>
 <div class="in hero-copy"><a href="essay.html" class="rv">{ctag("Toll Gate", 4)}<h1 class="hl">The price of a {loop("passport", "#F4B48A")}</h1>
 <p class="lede">Who sets the cost of a visa, and who pays it at the border. A Toll Gate investigation.</p><span class="btn" style="margin-top:26px;background:var(--bone)">Read the essay · 12 min</span></a>

@@ -256,3 +256,4 @@ body.menu-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.patband,.scroll-cue:after{animation:none}.mnav nav a{opacity:1;transform:none;animation:none}.bm-b:not(.in-view){transform:none}}
 @media(max-width:640px){.scroll-cue{display:none}}
 .still *{transition:none!important;animation:none!important}
+@media(max-width:640px){.hero-full{min-height:clamp(500px,68svh,600px)}.hero-copy{padding-bottom:34px}.hero-copy h1{margin-top:16px}}
