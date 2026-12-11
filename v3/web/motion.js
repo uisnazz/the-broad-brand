@@ -23,6 +23,8 @@
     };
     wrap(h); h.classList.add('split');
   });
+  const bm = document.querySelector('.bigmark');
+  if (bm) bm.innerHTML = [...bm.textContent].map((c, i) => c === ' ' ? ' ' : `<span style="--l:${i}">${c}</span>`).join('');
   if (!document.querySelector('.progress')) { const pl = document.createElement('div'); pl.className = 'pline'; document.body.appendChild(pl); }
 })();
 // The Broad website motion: reveal on scroll, loop draw-in, parallax, count-up, sticky header. Respects reduced motion.
@@ -54,7 +56,7 @@
       el.textContent = (Number.isInteger(end) ? Math.round(end * e) : (end * e).toFixed(1)) + suf; if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   };
-  const els = document.querySelectorAll('.rv,.unfold,.lw,[data-count],.split,.sec-h,.bigmark,.bigmark-wrap');
+  const els = document.querySelectorAll('.rv,.unfold,.lw,[data-count],.split,.sec-h,.bigmark');
   if (reduce || !('IntersectionObserver' in window)) { els.forEach(e => { e.classList.add('in-view'); if (e.dataset.count) e.textContent = e.dataset.count + (e.dataset.suffix || ''); }); return; }
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
@@ -70,16 +72,4 @@
   open.addEventListener('click', () => set(true)); close.addEventListener('click', () => set(false));
   addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) set(false); });
   m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
-})();
-
-// Footer: Lagos clock, and the wordmark's light follows the pointer
-(() => {
-  const c = document.getElementById('lagos');
-  const tick = () => { if (c) c.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit' }).format(new Date()); };
-  tick(); setInterval(tick, 15000);
-  const w = document.querySelector('.bigmark-wrap'), m = document.querySelector('.bigmark');
-  if (w && m && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    w.addEventListener('pointermove', e => { const r = w.getBoundingClientRect(); m.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); });
-    let t = 0; const drift = () => { if (!w.matches(':hover')) { t += 0.006; m.style.setProperty('--mx', (50 + Math.sin(t) * 35).toFixed(1) + '%'); } requestAnimationFrame(drift); }; drift();
-  }
 })();

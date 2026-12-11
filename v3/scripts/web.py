@@ -61,26 +61,15 @@ def head(title, desc, body_cls="", on=""):
 
 
 def foot(note):
-    socials = [("YouTube", "▶"), ("X", "𝕏"), ("Instagram", "◎"), ("Substack", "✉"), ("WhatsApp", "✆")]
     return f"""</main>
 <div class="patband" style="background-image:url({A}patterns/rule-yellow-on-java.svg)" aria-hidden="true"></div>
-<footer class="foot"><div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="grain"></div>
-<div class="pat" style="background-image:url({A}patterns/weave-overlay-white.svg);opacity:.018"></div>
-<div class="in rel" style="z-index:2">
-<div class="f-top rv"><div><span class="k" style="color:var(--haze)">The Broad Weekly · every Monday</span>
-<p class="hl f-ask">The week, in full view. <span style="color:var(--haze)">In your inbox.</span></p></div>
-<form class="field f-field" onsubmit="event.preventDefault();this.querySelector('button').textContent='You\\'re in ✓'"><input type="email" placeholder="you@example.com" aria-label="Email"><button class="btn">Subscribe</button></form></div>
-<div class="f-cols">{"".join(f'<a class="f-chip" href="{SLUG[n]}" style="--i:{i}"><span class="f-ico {g}"><img src="{A}icons/{c}-{v}.svg" alt=""></span><b>{n}</b></a>' for i,(n,c,g,v,_) in enumerate(COLS))}</div>
-<div class="cols4">
-<div>{wordmark("#F7F1EA", 190)}<p style="max-width:34ch;font-size:15px;line-height:1.5;margin:10px 0 18px;color:var(--linen)">Independent new media for the first continent and its inhabitants.</p>
-<div class="f-social">{"".join(f'<a href="#" aria-label="{n}"><span>{g}</span><i>{n}</i></a>' for n,g in socials)}</div></div>
+<footer class="foot"><div class="in"><div class="cols4">
+<div>{wordmark("#F7F1EA", 190)}<p style="max-width:34ch;font-size:15px;line-height:1.5;margin:10px 0 0;color:var(--linen)">Independent new media for the first continent and its inhabitants.</p></div>
 <div><h4>Columns</h4><ul>{"".join(f'<li><a href="{SLUG[n]}">{n}</a></li>' for n in SLUG)}</ul></div>
-<div><h4>Watch & read</h4><ul><li><a href="home.html#watch">Episodes</a></li><li><a href="essay.html">Essays</a></li><li><a href="the-weekly.html">The Weekly</a></li><li><a href="#">Podcast</a></li></ul></div>
-<div><h4>The Broad</h4><ul><li><a href="#">About</a></li><li><a href="studio.html">The Broad Studio</a></li><li><a href="#">Advertise</a></li><li><a href="#">Contact</a></li></ul>
-<p class="f-clock"><span class="live"></span>Lagos <b id="lagos">--:--</b> WAT</p></div></div>
-<div class="bigmark-wrap"><div class="bigmark" aria-hidden="true">The Broad</div>
-<svg class="bigloop" viewBox="0 0 300 180" preserveAspectRatio="none" aria-hidden="true"><path d="{LOOP}" pathLength="1" fill="none" stroke="#F4B48A" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>
-<div class="base"><span>Truth · Objectivity · Empathy</span><span>{note}</span><a class="totop" href="#" onclick="scrollTo({{top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}});return false">Back to top ↑</a></div></div></footer>
+<div><h4>Watch & read</h4><ul><li>YouTube</li><li>X</li><li>Instagram</li><li>Substack</li><li>WhatsApp Channel</li></ul></div>
+<div><h4>The Broad</h4><ul><li>About</li><li><a href="studio.html">The Broad Studio</a></li><li>Advertise</li><li>Contact</li></ul></div></div>
+<div class="bigmark" aria-hidden="true">The Broad</div>
+<div class="base"><span>Truth · Objectivity · Empathy</span><span>{note}</span></div></div></footer>
 <script src="motion.js"></script></body></html>"""
 
 
