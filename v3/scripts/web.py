@@ -41,7 +41,7 @@ def img(src, alt, ar="16/10", e=40, tag="", extra="", para=False):
 
 
 def head(title, desc, body_cls="", on=""):
-    nav = [("Toll Gate", "essay.html"), ("Salt", "#"), ("Fictional Ideas", "#"), ("The Weekly", "home.html#weekly"), ("The Rant", "#"), ("Watch", "home.html#watch"), ("Studio", "studio.html")]
+    nav = [(n, SLUG[n]) for n in SLUG] + [("Watch", "home.html#watch"), ("Studio", "studio.html")]
     links = "".join(f'<a href="{h}"{" class=on" if n == on else ""}>{n}</a>' for n, h in nav)
     studio = body_cls == "studio"
     return f"""<!doctype html>
@@ -51,17 +51,24 @@ def head(title, desc, body_cls="", on=""):
 <body class="{body_cls}">
 <header class="top"><div class="in"><a href="{"studio.html" if studio else "home.html"}" aria-label="Home">{wordmark(w=132, studio=studio)}</a>
 <nav aria-label="Sections">{links}</nav>
-<div style="display:flex;gap:10px;align-items:center"><a class="btn {"dark" if studio else ""}" href="{"#contact" if studio else "home.html#weekly"}">{"Start a project" if studio else "Get the Weekly"}</a><button class="btn ghost menu" aria-label="Menu">Menu</button></div></div></header>
+<div style="display:flex;gap:10px;align-items:center"><a class="btn {"dark" if studio else ""}" href="{"#contact" if studio else "home.html#weekly"}">{"Start a project" if studio else "Get the Weekly"}</a><button class="btn ghost menu" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">Menu</button></div></div></header>
+<div id="mnav" class="mnav g-harm" hidden><div class="grain"></div><div class="pat" style="background-image:url({A}patterns/weave-overlay-black.svg);opacity:.08"></div>
+<div class="mnav-in"><button class="btn dark mclose" aria-label="Close menu">Close</button>
+<nav aria-label="Menu">{"".join(f'<a href="{SLUG[n]}" style="--i:{i}"><img src="{A}icons/{c}-java.svg" alt=""><span>{n}</span></a>' for i,(n,c,*_) in enumerate(COLS))}
+<a href="home.html#watch" style="--i:5"><span>Watch</span></a><a href="studio.html" style="--i:6"><span>The Broad Studio</span></a></nav>
+<a class="btn dark" href="home.html#weekly">Get the Weekly</a></div></div>
 <main>"""
 
 
 def foot(note):
     return f"""</main>
+<div class="patband" style="background-image:url({A}patterns/rule-yellow-on-java.svg)" aria-hidden="true"></div>
 <footer class="foot"><div class="in"><div class="cols4">
 <div>{wordmark("#F7F1EA", 190)}<p style="max-width:34ch;font-size:15px;line-height:1.5;margin:10px 0 0;color:var(--linen)">Independent new media for the first continent and its inhabitants.</p></div>
-<div><h4>Columns</h4><ul><li><a href="essay.html">Toll Gate</a></li><li>Salt</li><li>Fictional Ideas</li><li>The Weekly</li><li>The Rant</li></ul></div>
+<div><h4>Columns</h4><ul>{"".join(f'<li><a href="{SLUG[n]}">{n}</a></li>' for n in SLUG)}</ul></div>
 <div><h4>Watch & read</h4><ul><li>YouTube</li><li>X</li><li>Instagram</li><li>Substack</li><li>WhatsApp Channel</li></ul></div>
 <div><h4>The Broad</h4><ul><li>About</li><li><a href="studio.html">The Broad Studio</a></li><li>Advertise</li><li>Contact</li></ul></div></div>
+<div class="bigmark" aria-hidden="true">The Broad</div>
 <div class="base"><span>Truth · Objectivity · Empathy</span><span>{note}</span></div></div></footer>
 <script src="motion.js"></script></body></html>"""
 
@@ -71,10 +78,12 @@ COLS = [("Toll Gate", "toll", "g-sce", "linen", "Who pays at the border, and who
         ("Fictional Ideas", "ideas", "g-cer", "java", "What the continent could build next."),
         ("The Weekly", "weekly", "g-noon", "java", "Every Monday: the week in full view."),
         ("The Rant", "rant", "g-ember", "linen", "Every two weeks: one argument, no hedging.")]
+SLUG = {"Toll Gate": "toll-gate.html", "Salt": "salt.html", "Fictional Ideas": "fictional-ideas.html", "The Weekly": "the-weekly.html", "The Rant": "the-rant.html"}
+PAT = {"toll": "tollgate", "salt": "salt", "ideas": "ideas", "weekly": "weekly", "rant": "rant"}
 
 
 def colcards():
-    return "".join(f'<a class="colcard eared rv d{i%4} {g}" style="--e:34px" href="{"essay.html" if s=="toll" else "#"}"><span class="ear"></span><div class="grain"></div>'
+    return "".join(f'<a class="colcard eared rv d{i%4} {g}" style="--e:34px" href="{SLUG[n]}"><span class="ear"></span><div class="grain"></div><div class="pat" style="background-image:url({A}patterns/{PAT[s]}-overlay-{"white" if v=="linen" else "black"}.svg);opacity:.12"></div>'
                    f'<img class="ico" src="{A}icons/{s}-{v}.svg" alt=""><div><b>{n}</b><span>{d}</span></div></a>' for i, (n, s, g, v, d) in enumerate(COLS))
 
 
@@ -93,24 +102,25 @@ def sponsor(where):
 # ------------------------------------------------------------------ Home
 home = head("The Broad · new media for the first continent", "The Broad home page design: lead story, columns, video, essays, sponsor slot and the Weekly.", on="") + f"""
 <div class="ticker" aria-hidden="true"><div>{"".join(f"<span>{n}</span>" for n,*_ in COLS*2)}{"".join(f"<span>{n}</span>" for n,*_ in COLS*2)}</div></div>
-<section class="in lead">
-<a class="card lead-main rv" href="essay.html">{img("imagery/graded/pexels-36743658-harmattan.jpg", "A walker on a bridge over the Lagos lagoon", "16/10", 56, ctag("Toll Gate", 4), para=True)}
-<div class="meta" style="margin-top:6px"><span>Essay</span><span>12 min read</span></div>
-<h1 class="hl">The price of a {loop("passport")}</h1>
-<p class="lede muted">Who sets the cost of a visa, and who pays it at the border. A Toll Gate investigation.</p></a>
-<div class="latest rv d2"><span class="k">Latest</span>
-{"".join(f'<a href="{h}"><img src="{A}{s}" alt=""><div><span class="ctag">{t}<i></i></span><b>{x}</b></div></a>' for t,s,x,h in [
- ("Salt","imagery/graded/pexels-11572516-haze.jpg","The quiet builders of Aba's shoe trade","#"),
- ("The Weekly","imagery/graded/pexels-36859767-harmattan.jpg","A city that runs on the danfo","#"),
- ("Fictional Ideas","imagery/graded/pexels-29922683-cerulean.jpg","What Lagos would build with an extra hour","#"),
- ("The Rant","imagery/graded/pexels-37405043-harmattan.jpg","Stop waiting for the permit","#")])}
+<section class="hero-full"><img class="para" src="{A}imagery/graded/pexels-36743658-harmattan.jpg" alt="A walker on a bridge over the Lagos lagoon"><div class="shade"></div><div class="grain"></div>
+<div class="in hero-copy"><a href="essay.html" class="rv">{ctag("Toll Gate", 4)}<h1 class="hl">The price of a {loop("passport", "#F4B48A")}</h1>
+<p class="lede">Who sets the cost of a visa, and who pays it at the border. A Toll Gate investigation.</p><span class="btn" style="margin-top:26px;background:var(--bone)">Read the essay · 12 min</span></a>
+<div class="hero-b rv d2" aria-hidden="true">{bmark(150, "#F7F1EA", "#EF6A24", "fbh")}</div></div>
+<span class="scroll-cue" aria-hidden="true">Scroll</span></section>
+<div class="ticker" aria-hidden="true"><div>{"".join(f"<span>{n}</span>" for n,*_ in COLS*2)}{"".join(f"<span>{n}</span>" for n,*_ in COLS*2)}</div></div>
+<section class="in latest-row sec" style="padding-top:56px"><div class="sec-h rv"><h2>Latest</h2><a href="essay.html">Everything</a></div><div class="g4">
+{"".join(f'<a class="card rv d{i+1}" href="{h}">{img(s, x, "4/5", 34, ctag(t))}<h3 style="font-size:20px">{x}</h3></a>' for i,(t,s,x,h) in enumerate([
+ ("Salt","imagery/graded/pexels-11572516-haze.jpg","The quiet builders of Aba's shoe trade","salt.html"),
+ ("The Weekly","imagery/graded/pexels-36859767-harmattan.jpg","A city that runs on the danfo","the-weekly.html"),
+ ("Fictional Ideas","imagery/graded/pexels-29922683-cerulean.jpg","What Lagos would build with an extra hour","fictional-ideas.html"),
+ ("The Rant","imagery/graded/pexels-37405043-harmattan.jpg","Stop waiting for the permit","the-rant.html")]))}
 </div></section>
 
-<section class="in" style="padding-bottom:clamp(56px,8vw,110px)"><div class="sec-h rv"><h2>Five columns</h2><a href="#">All columns</a></div><div class="g5">{colcards()}</div></section>
+<section class="in" style="padding-bottom:clamp(56px,8vw,110px)"><div class="sec-h rv"><h2>Five columns</h2><a href="toll-gate.html">Start with Toll Gate</a></div><div class="g5">{colcards()}</div></section>
 
 <section id="watch" class="watch g-night rel sec"><div class="grain"></div><div class="in rel" style="z-index:2"><div class="sec-h rv"><h2>Watch</h2><a href="#">All episodes on YouTube</a></div>
-<div class="feat"><a class="card rv" href="#">{img("video/thumbnails/thumb-toll.jpg", "Toll Gate episode thumbnail", "16/9", 0, "", '<span class="play"></span><span class="dur">24:18</span>')}<div class="meta"><span>Toll Gate · Episode 4</span><span>New</span></div><h3 style="font-size:30px">Who pays at the border?</h3></a>
-<div class="list">{"".join(f'<a class="card rv d{i+1}" href="#">{img(s, a, "16/9", 0, "", f"<span class=dur>{d}</span>")}<div><div class="meta"><span>{c}</span></div><h3>{t}</h3></div></a>' for i,(s,a,d,c,t) in enumerate([
+<div class="feat"><a class="card vid rv" href="#">{img("video/thumbnails/thumb-toll.jpg", "Toll Gate episode thumbnail", "16/9", 0, "", '<span class="play"></span><span class="dur">24:18</span>')}<div class="meta"><span>Toll Gate · Episode 4</span><span>New</span></div><h3 style="font-size:30px">Who pays at the border?</h3></a>
+<div class="list">{"".join(f'<a class="card vid rv d{i+1}" href="#">{img(s, a, "16/9", 0, "", f"<span class=play></span><span class=dur>{d}</span>")}<div><div class="meta"><span>{c}</span></div><h3>{t}</h3></div></a>' for i,(s,a,d,c,t) in enumerate([
  ("video/thumbnails/thumb-salt.jpg","Salt episode","18:40","Salt","The quiet builders"),
  ("video/thumbnails/thumb-ideas.jpg","Fictional Ideas episode","15:02","Fictional Ideas","An extra hour in Lagos"),
  ("video/thumbnails/thumb-rant.jpg","The Rant episode","08:55","The Rant","Build anyway")]))}</div></div></div></section>
@@ -125,6 +135,9 @@ home = head("The Broad · new media for the first continent", "The Broad home pa
 <section class="rant g-ember drift"><div class="grain"></div><div class="in rel" style="z-index:2;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center">
 <img src="{A}icons/rant-linen.svg" alt="" style="height:150px" class="rv"><div><span class="k" style="color:var(--haze)">The Rant · 13</span><q class="rv d1" style="margin-top:18px">Nobody is coming. {loop("Build.", "#F4B48A")}</q><a class="btn" href="#" style="margin-top:34px;background:var(--bone)">Watch The Rant</a></div></div></section>
 
+<section class="brandmo tx-crumpled"><div class="grain"></div><div class="in brandmo-in">
+<div class="rv"><span class="k" style="color:var(--haze)">The Broad</span><p class="hl bm-line">new media for the <span style="color:var(--haze)">first</span> continent</p></div>
+<div class="bm-b rv d2">{bmark(260, "#1D120E", "#EF6A24", "fbm")}</div></div></section>
 <section class="in sec"><div class="g2" style="align-items:center">
 <div class="rv"><span class="k" style="color:var(--laterite)">Across the continent</span><h2 class="hl" style="font-size:clamp(38px,4.6vw,64px);margin-top:14px">Read {loop("broadly", "#C2380F")}.</h2><p class="lede muted" style="margin-top:18px">One newsroom, five columns, every platform. Reporting that takes the whole continent as its home.</p></div>
 <div class="g2 rv d1" style="gap:20px">{"".join(f'<div style="border-top:2px solid var(--java);padding-top:14px"><div class="stat hl" style="font-size:56px" data-count="{v}" data-suffix="{s}">0</div><p class="muted" style="margin:8px 0 0">{l}</p></div>' for v,s,l in [(54,"","countries we report from"),(5,"","columns, one system"),(61.4,"K","readers on X"),(12,"","languages in our comments")])}</div></div></section>
@@ -184,7 +197,7 @@ studio = head("The Broad Studio · stories that need room", "The Broad Studio pa
  ("g-java","Live & events","Recordings, panels and screenings, in the room and on stream.")]))}</div></section>
 
 <section id="work" class="g-java sec rel" style="color:var(--bone)"><div class="grain"></div><div class="in rel" style="z-index:2"><div class="sec-h rv"><h2>Selected work</h2><span class="k" style="color:var(--cerulean)">Samples</span></div>
-<div class="g2">{"".join(f'<a class="card rv d{i%2+1}" href="#">{img(s, a, "16/9", 44, "", "<span class=play></span>")}<div class="meta" style="color:var(--cerulean)"><span>{k}</span></div><h3 style="font-size:28px">{t}</h3><p style="color:var(--linen)">{d}</p></a>' for i,(s,a,k,t,d) in enumerate([
+<div class="g2">{"".join(f'<a class="card vid rv d{i%2+1}" href="#">{img(s, a, "16/9", 44, "", "<span class=play></span>")}<div class="meta" style="color:var(--cerulean)"><span>{k}</span></div><h3 style="font-size:28px">{t}</h3><p style="color:var(--linen)">{d}</p></a>' for i,(s,a,k,t,d) in enumerate([
  ("imagery/graded/pexels-36602313-cerulean.jpg","Market film still","Documentary · 3 × 25 min","The makers","A series on the people who build the continent's goods."),
  ("imagery/graded/pexels-29922683-cerulean.jpg","Bridge film still","Explainer · with a partner","How a crossing works","Maps and interviews on one border, end to end."),
  ("imagery/graded/pexels-5409303-cerulean.jpg","City film still","Branded series · 6 episodes","Cities of tomorrow","A partner series in our Fictional Ideas voice."),
@@ -210,7 +223,48 @@ studio = head("The Broad Studio · stories that need room", "The Broad Studio pa
 <style>.fin{{font:500 16px var(--body);padding:16px 18px;border:1.5px solid rgba(29,18,14,.35);background:rgba(247,241,234,.7);color:var(--java);outline:none;border-radius:0}}.fin:focus{{border-color:var(--java);background:var(--bone)}}</style>
 """ + foot("Design sample · work, clients and figures are placeholders")
 
+
+# ------------------------------------------------------------------ Column pages
+CP = {
+ "toll": dict(name="Toll Gate", file="toll-gate.html", g="g-sce", tx="tx-crumpled", v="linen", word="border", line="Who pays at the {w}, and who sets the price.", loopc="#F4B48A",
+   when="Video every two weeks · essays monthly", photo="imagery/graded/pexels-40785826-concrete.jpg", thumb="video/thumbnails/thumb-toll.jpg", ep="Who pays at the border?",
+   pieces=[("imagery/graded/pexels-36743658-harmattan.jpg","The price of a passport","Essay · 12 min"),("imagery/graded/pexels-29922683-harmattan.jpg","The hidden tax on every crossing","Essay · 10 min"),("imagery/graded/pexels-37567064-cerulean.jpg","Who owns the port?","Video · 21 min")]),
+ "salt": dict(name="Salt", file="salt.html", g="g-haze", tx="tx-earth", v="java", word="economy", line="The people's {w}: trade, work and the street.", loopc="#C2380F",
+   when="Monthly · film and essay", photo="imagery/graded/pexels-11572516-haze.jpg", thumb="video/thumbnails/thumb-salt.jpg", ep="The quiet builders",
+   pieces=[("imagery/graded/pexels-39097156-harmattan.jpg","Who decides what bread costs?","Essay · 9 min"),("imagery/graded/pexels-36602313-cerulean.jpg","A market that never closes","Video · 17 min"),("imagery/graded/pexels-10476512-haze.jpg","Credit without a bank","Essay · 8 min")]),
+ "ideas": dict(name="Fictional Ideas", file="fictional-ideas.html", g="g-cer", tx="tx-grid-cerulean", v="java", word="next", line="What the continent could build {w}.", loopc="#1D120E",
+   when="Monthly · essay and explainer", photo="imagery/graded/pexels-29922683-cerulean.jpg", thumb="video/thumbnails/thumb-ideas.jpg", ep="An extra hour in Lagos",
+   pieces=[("imagery/graded/pexels-5409303-cerulean.jpg","A continent of ninety cities","Essay · 11 min"),("imagery/graded/pexels-37567064-cerulean.jpg","Trains that don't exist yet","Explainer · 6 min"),("imagery/graded/pexels-36602313-cerulean.jpg","The school of 2050","Essay · 9 min")]),
+ "weekly": dict(name="The Weekly", file="the-weekly.html", g="g-noon", tx="tx-news", v="java", word="full", line="The week, in {w} view. Every Monday.", loopc="#C2380F",
+   when="Every Monday · email and video", photo="imagery/graded/pexels-36859767-harmattan.jpg", thumb="video/thumbnails/thumb-weekly.jpg", ep="The week in full view · Issue 62",
+   pieces=[("imagery/graded/pexels-36859767-harmattan.jpg","Issue 62: a city that runs on the danfo","Issue · 7 min"),("imagery/graded/pexels-38784178-haze.jpg","Issue 61: the price of rice","Issue · 6 min"),("imagery/graded/pexels-39332490-haze.jpg","Issue 60: four elections","Issue · 8 min")]),
+ "rant": dict(name="The Rant", file="the-rant.html", g="g-ember", tx="tx-brick-red", v="linen", word="hedging", line="One argument, no {w}. Every two weeks.", loopc="#F4B48A",
+   when="Every two weeks · video", photo="imagery/graded/pexels-37405043-harmattan.jpg", thumb="video/thumbnails/thumb-rant.jpg", ep="Build anyway",
+   pieces=[("imagery/graded/pexels-37405043-harmattan.jpg","Stop waiting for the permit","Video · 9 min"),("imagery/graded/pexels-36037285-harmattan.jpg","Nobody is coming. Build.","Video · 8 min"),("imagery/graded/pexels-36743658-harmattan.jpg","The visa is the policy","Video · 10 min")]),
+}
+
+def column_page(key):
+    c = CP[key]; n = c["name"]; dark = c["v"] == "linen"
+    fg = "var(--bone)" if dark else "var(--java)"
+    others = [(m, k) for m, k, *_ in COLS if k != key]
+    return head(f"{n} · The Broad", f"The Broad column page design: {n}.", on=n) + f"""
+<section class="col-hero {c['g']}"><div class="grain"></div><div class="pat" style="background-image:url({A}patterns/{PAT[key]}-overlay-{"white" if dark else "black"}.svg);opacity:.1"></div>
+<div class="in col-hero-in" style="color:{fg}"><div class="rv"><span class="ctag">{n}<i></i></span><span class="k" style="margin-left:14px;opacity:.85">{c['when']}</span>
+<h1 class="hl">{c['line'].format(w=loop(c['word'], c['loopc']))}</h1>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px"><a class="btn {"" if dark else "dark"}" href="#latest">Read {n}</a><a class="btn ghost" href="#watch">Watch the latest</a></div></div>
+<img class="col-ico rv d2" src="{A}icons/{key}-{c['v']}.svg" alt=""></div></section>
+<div class="patband" style="background-image:url({A}patterns/{PAT[key]}-{"yellow-on-sceptre" if dark else "java-on-yellow"}.svg)" aria-hidden="true"></div>
+<section id="watch" class="in sec"><div class="feat" style="align-items:center"><a class="card vid rv" href="#">{img(c['thumb'], n + " episode", "16/9", 0, "", '<span class="play"></span><span class="dur">22:10</span>')}</a>
+<div class="rv d1"><span class="k muted">Latest episode</span><h2 class="hl" style="font-size:clamp(34px,4vw,56px);margin:14px 0 16px">{c['ep']}</h2><p class="lede muted">The newest {n} on YouTube. Episode titles and running times are samples.</p><a class="btn dark" style="margin-top:24px" href="#">Watch on YouTube</a></div></div></section>
+<section id="latest" class="in" style="padding-bottom:clamp(56px,8vw,110px)"><div class="sec-h rv"><h2>From {n}</h2><a href="essay.html">Archive</a></div>
+<div class="g3">{"".join(f'<a class="card rv d{i+1}" href="essay.html">{img(ph, t, "4/5", 36, ctag(n))}<div class="meta"><span>{m}</span></div><h3>{t}</h3></a>' for i,(ph,t,m) in enumerate(c['pieces']))}</div>
+<div style="margin-top:40px">{sponsor(n)}</div></section>
+<section class="{c['tx']} rel" style="padding:clamp(56px,8vw,100px) 0"><div class="grain"></div><div class="in rel" style="z-index:2;color:var(--bone)">
+<span class="k" style="color:var(--haze)">Also on The Broad</span><div class="g4" style="margin-top:24px">{"".join(f'<a class="mini rv d{i+1}" href="{SLUG[m]}"><img src="{A}icons/{k}-linen.svg" alt=""><b>{m}</b><span>→</span></a>' for i,(m,k) in enumerate(others))}</div></div></section>
+{signup(False)}
+""" + foot("Design sample · titles, dates and the sponsor are placeholders")
+
 os.makedirs(os.path.join(ROOT, "web"), exist_ok=True)
-for n, h in [("home", home), ("essay", essay), ("studio", studio)]:
+for n, h in [("home", home), ("essay", essay), ("studio", studio)] + [(CP[k]["file"][:-5], column_page(k)) for k in CP]:
     open(os.path.join(ROOT, "web", n + ".html"), "w").write(h)
     print("wrote web/" + n + ".html")

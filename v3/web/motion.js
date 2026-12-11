@@ -1,6 +1,7 @@
 // The Broad website motion: reveal on scroll, loop draw-in, parallax, count-up, sticky header. Respects reduced motion.
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = /still/.test(location.search); if (still) document.documentElement.classList.add('still');
+  const reduce = still || matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.lw>svg path').forEach(p => p.setAttribute('pathLength', '1'));
   const top = document.querySelector('.top');
   const onScroll = () => {
@@ -26,4 +27,13 @@
     e.target.classList.add('in-view'); if (e.target.dataset.count) count(e.target); io.unobserve(e.target);
   }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
   els.forEach(e => io.observe(e));
+})();
+// Phone menu
+(() => {
+  const m = document.getElementById('mnav'), open = document.querySelector('.menu'), close = m && m.querySelector('.mclose');
+  if (!m || !open) return;
+  const set = v => { m.hidden = !v; open.setAttribute('aria-expanded', v); document.body.classList.toggle('menu-open', v); (v ? close : open).focus(); };
+  open.addEventListener('click', () => set(true)); close.addEventListener('click', () => set(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) set(false); });
+  m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
 })();
