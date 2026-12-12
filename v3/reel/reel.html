@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Broad · Brand reel</title>
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+html,body{margin:0;background:#1D120E;overflow:hidden}
+#stage{position:relative;width:1600px;height:1000px;overflow:hidden;background:var(--java);font-family:var(--head)}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.abs{position:absolute}
+.fill{position:absolute;inset:0}
+.hl{font-family:var(--head);font-weight:800;letter-spacing:-.035em;line-height:.95}
+.lbl{font:700 15px var(--head);letter-spacing:.22em;text-transform:uppercase}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .12em;margin:0 -.04em -.12em}
+.w>span{display:inline-block;will-change:transform}
+.loop{position:absolute;left:-.22em;top:-.16em;width:calc(100% + .44em);height:calc(100% + .32em);overflow:visible}
+.loop path{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.lwr{position:relative;display:inline-block}
+.cover{object-fit:cover;width:100%;height:100%;display:block}
+#hud{position:absolute;inset:0;pointer-events:none;z-index:50}
+#hud .tl{position:absolute;left:48px;top:40px;display:flex;align-items:center;gap:14px}
+#hud .tr{position:absolute;right:48px;top:40px;text-align:right}
+#hud .bar{position:absolute;left:0;bottom:0;height:5px;background:var(--harmattan);transform-origin:left;width:100%}
+#wipe{position:absolute;inset:0;z-index:40;pointer-events:none}
+#wipe div{position:absolute;inset:0;transform:translateX(110%)}
+.phone{position:absolute;border-radius:46px;background:#120a07;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff}
+.phone .scr img{position:absolute;left:0;top:0;width:100%}
+.phone .notch{position:absolute;left:50%;top:22px;width:96px;height:26px;margin-left:-48px;border-radius:14px;background:#120a07;z-index:2}
+.browser{position:absolute;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 50px 100px rgba(29,18,14,.35)}
+.browser .chrome{height:48px;background:#EFE7DC;display:flex;align-items:center;gap:9px;padding:0 18px}
+.browser .chrome i{width:13px;height:13px;border-radius:50%;background:#D8CCBD;display:block}
+.browser .url{margin-left:22px;flex:1;max-width:520px;height:28px;border-radius:14px;background:#fff;font:600 14px var(--head);color:#5d5049;display:flex;align-items:center;padding:0 14px}
+.browser .view{position:relative;overflow:hidden}
+.browser .view img{position:absolute;left:0;top:0;width:100%}
+.card{position:absolute;overflow:hidden}
+.shot{position:absolute;inset:0;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:48px;bottom:44px;z-index:3}
+.row{position:absolute;left:0;display:flex;gap:18px;height:420px}
+.row .m{height:100%;flex:none;overflow:hidden;position:relative}
+.row .m img{height:100%;display:block}
+.chip{display:inline-flex;align-items:center;gap:10px;background:var(--java);color:var(--bone);font:800 20px var(--head);text-transform:uppercase;letter-spacing:.02em;padding:.45em .7em;line-height:1}
+.chip i{display:inline-block;width:2.2em;height:.42em;border-radius:.21em;background:var(--cerulean)}
+</style></head>
+<body>
+<div id="stage">
+
+<!-- 0 · INTRO -->
+<section class="sc" id="s0">
+  <div class="fill" style="background:var(--java)"></div>
+  <div class="fill g-dusk" id="s0g"></div>
+  <div class="fill tx-crumpled" style="opacity:.0"></div>
+  <div class="grain"></div>
+  <div class="abs" id="s0all" style="inset:0">
+    <img id="s0b" src="img/b-glass-yellow.png" class="abs" style="height:300px;left:642px;top:250px">
+    <img id="s0wm" src="img/wm-white.png" class="abs" style="height:330px;left:511px;top:235px">
+    <div class="abs hl" id="s0t" style="left:0;right:0;top:660px;text-align:center;font-size:66px;color:var(--yellow)">
+      <span class="w"><span>New</span></span> <span class="w"><span>media</span></span> <span class="w"><span>for</span></span> <span class="w"><span>the</span></span> <span class="w"><span>first</span></span> <span class="w"><span><span class="lwr">continent<svg class="loop" viewBox="0 0 300 180" preserveAspectRatio="none"><path pathLength="1" stroke="#F4B48A" stroke-width="7"/></svg></span>.</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- 1 · MANIFESTO -->
+<section class="sc" id="s1" style="background:var(--bone)">
+  <div class="abs" id="s1blob" style="width:900px;height:900px;border-radius:50%;left:900px;top:300px;background:radial-gradient(circle,#F4B48A 0%,rgba(244,180,138,0) 68%);opacity:.8"></div>
+  <div class="abs lbl" style="left:120px;top:250px;color:var(--laterite)" id="s1k">The idea</div>
+  <div class="abs hl" id="s1h" style="left:112px;top:300px;font-size:200px;color:var(--java)">
+    <div><span class="w"><span>Read</span></span> <span class="w"><span><span class="lwr">broadly<svg class="loop" viewBox="0 0 300 180" preserveAspectRatio="none"><path pathLength="1" stroke="#EF6A24" stroke-width="3"/></svg></span>.</span></span></div>
+    <div style="color:var(--laterite)"><span class="w"><span>Watch</span></span> <span class="w"><span>closely.</span></span></div>
+  </div>
+  <div class="abs" id="s1f" style="left:120px;top:780px;font:600 28px var(--body);color:var(--soil)">Truth <span style="color:var(--harmattan)">·</span> Objectivity <span style="color:var(--harmattan)">·</span> Empathy</div>
+</section>
+
+<!-- 2 · LOGO -->
+<section class="sc" id="s2" style="background:var(--bone)">
+  <div class="abs g-harm" id="s2l" style="left:0;top:0;bottom:0;width:720px"><div class="grain"></div>
+    <img id="s2b" src="img/b-flat-java.png" class="abs" style="height:420px;left:150px;top:290px">
+  </div>
+  <div class="abs" style="left:800px;top:150px"><span class="chip" id="s2c">01 · Logo system <i></i></span></div>
+  <img id="s2wm" src="img/wm-black.png" class="abs" style="left:790px;top:230px;height:250px">
+  <div id="s2av" class="abs" style="left:800px;top:540px;display:flex;gap:22px">
+    <img src="../assets/logo/Avatars/The-Broad-avatar-PRIMARY-black-on-concrete.png" style="width:128px;border-radius:50%">
+    <img src="../assets/logo/Avatars/The-Broad-avatar-glass-on-java.png" style="width:128px;border-radius:50%">
+    <img src="../assets/logo/Avatars/The-Broad-avatar-glass-on-sceptre.png" style="width:128px;border-radius:50%">
+    <img src="../assets/logo/Avatars/The-Broad-avatar-glass-on-soil.png" style="width:128px;border-radius:50%">
+    <img src="../assets/logo/Avatars/The-Broad-avatar-flat-on-cerulean.png" style="width:128px;border-radius:50%">
+  </div>
+  <div id="s2lk" class="abs" style="left:800px;top:740px;display:flex;gap:60px;align-items:center">
+    <img src="img/lk-media.png" style="height:96px"><img src="img/lk-studio.png" style="height:92px">
+  </div>
+</section>
+
+<!-- 3 · COLOUR -->
+<section class="sc" id="s3" style="background:var(--bone)">
+  <div id="s3bars" class="fill" style="display:flex"></div>
+  <div class="abs" style="left:48px;top:44px;z-index:3"><span class="chip" id="s3c">02 · Colour <i></i></span></div>
+</section>
+
+<!-- 4 · GRADIENTS -->
+<section class="sc" id="s4" style="background:var(--java)">
+  <div class="grain"></div>
+  <div class="abs hl" id="s4h" style="left:0;right:0;top:110px;text-align:center;font-size:96px;color:var(--yellow)">
+    <span class="w"><span>Gradient</span></span> <span class="w"><span><span class="lwr">play<svg class="loop" viewBox="0 0 300 180" preserveAspectRatio="none"><path pathLength="1" stroke="#F4B48A" stroke-width="4"/></svg></span>.</span></span>
+  </div>
+  <div id="s4fan" class="abs" style="left:800px;top:1180px;width:0;height:0"></div>
+</section>
+
+<!-- 5 · TYPE -->
+<section class="sc" id="s5" style="background:var(--bone)">
+  <div class="abs" style="left:110px;top:120px"><span class="chip" id="s5c">03 · Typography <i></i></span></div>
+  <div class="abs" id="s5aa" style="left:80px;top:170px;font-family:Raleway;font-size:560px;line-height:1;letter-spacing:-.05em;color:var(--java)">Aa</div>
+  <div class="abs" id="s5wt" style="left:120px;top:800px;font:700 22px var(--head);color:var(--laterite);letter-spacing:.18em">WEIGHT 800</div>
+  <div class="abs" id="s5r" style="left:900px;top:250px;width:600px">
+    <div class="hl" style="font-size:120px;color:var(--java)">Raleway</div>
+    <div style="font:500 26px/1.5 var(--body);color:var(--soil);margin-top:26px">One family, two jobs. <b style="font-weight:800;color:var(--java)">800</b> for headlines that land, <b style="font-weight:500;color:var(--java)">500</b> for reading that lasts.</div>
+    <div class="hl" style="font-size:54px;color:var(--harmattan);margin-top:40px;line-height:1.05">Who decides what<br>a border costs?</div>
+  </div>
+  <div class="abs" id="s5m" style="left:0;top:880px;white-space:nowrap;font:800 64px var(--head);color:var(--linen);letter-spacing:.02em">ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz · 0123456789 · ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz</div>
+</section>
+
+<!-- 6 · COLUMNS -->
+<section class="sc" id="s6" style="background:var(--java)">
+  <div id="s6p" class="fill" style="display:flex"></div>
+</section>
+
+<!-- 7 · PATTERNS -->
+<section class="sc" id="s7" style="background:var(--java)">
+  <div id="s7g" class="abs" style="left:48px;top:48px;right:48px;bottom:48px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:16px"></div>
+  <div class="abs" id="s7card" style="left:500px;top:390px;width:600px;height:220px;background:var(--bone);display:flex;flex-direction:column;justify-content:center;padding:0 48px;box-sizing:border-box;z-index:2">
+    <span class="lbl" style="color:var(--laterite)">04 · Patterns</span>
+    <div class="hl" style="font-size:58px;color:var(--java);margin-top:12px">Made from the pictograms.</div>
+  </div>
+</section>
+
+<!-- 8 · SOCIAL -->
+<section class="sc" id="s8" style="background:var(--haze)">
+  <div class="fill g-noon"></div><div class="grain"></div>
+  <div class="phone" id="s8p1" style="left:80px;top:150px;width:320px;height:692px"><div class="notch"></div><div class="scr"><img id="s8i1" src="../assets/social/x-feed-instagram.jpg"></div></div>
+  <div id="s8g" class="abs" style="left:470px;top:110px;width:660px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px"></div>
+  <div class="phone" id="s8p2" style="left:1200px;top:150px;width:320px;height:692px"><div class="notch"></div><div class="scr"><img id="s8i2" src="../assets/social/x-feed-x.jpg"></div></div>
+  <div class="abs" style="left:470px;top:56px"><span class="chip" id="s8c">05 · Social <i></i></span></div>
+</section>
+
+<!-- 9 · WEBSITE -->
+<section class="sc" id="s9" style="background:var(--cerulean)">
+  <div class="fill g-tide"></div><div class="grain"></div>
+  <div class="browser" id="s9b" style="left:70px;top:120px;width:1060px;height:800px">
+    <div class="chrome"><i></i><i></i><i></i><div class="url" id="s9u">thebroad.live</div></div>
+    <div class="view" style="height:752px"><img id="s9i1" src="img/web-home.jpg"><img id="s9i2" src="img/web-toll-gate.jpg"></div>
+  </div>
+  <div class="phone" id="s9p" style="left:1200px;top:170px;width:320px;height:692px"><div class="notch"></div><div class="scr"><img id="s9m1" src="img/web-home-m.jpg"><img id="s9m2" src="img/web-toll-gate-m.jpg"></div></div>
+  <div class="abs" style="left:72px;top:56px"><span class="chip" id="s9c">06 · Website <i></i></span></div>
+</section>
+
+<!-- 10 · STREET -->
+<section class="sc" id="s10">
+  <div class="shot" id="s10a"><img src="../assets/street/r-billboard-weekly.jpg"></div>
+  <div class="shot" id="s10b"><img src="../assets/street/r-busstop-toll.jpg"></div>
+  <div class="shot" id="s10c" style="display:flex;gap:0;background:var(--java)">
+    <div style="position:relative;flex:1;overflow:hidden" id="s10c1"><img src="../assets/street/r-citylight-rant.jpg" style="object-position:center 30%"></div>
+    <div style="position:relative;flex:1;overflow:hidden" id="s10c2"><img src="../assets/street/r-citylight-ideas.jpg" style="object-position:center 30%"></div>
+  </div>
+  <div class="shot" id="s10d"><img src="../assets/street/x-billboard.jpg"></div>
+  <div class="cap"><span class="chip" id="s10cap">07 · Out of home <i></i></span></div>
+</section>
+
+<!-- 11 · MERCH -->
+<section class="sc" id="s11" style="background:var(--bone)">
+  <div class="row" id="s11r1" style="top:70px"></div>
+  <div class="row" id="s11r2" style="top:508px"></div>
+  <div class="cap" style="bottom:auto;top:40px;left:48px;z-index:4"><span class="chip" id="s11c">08 · Merch <i></i></span></div>
+</section>
+
+<!-- 12 · OUTRO -->
+<section class="sc" id="s12" style="background:var(--java)">
+  <div class="abs" id="s12glow" style="width:1100px;height:1100px;border-radius:50%;left:-200px;top:300px;background:radial-gradient(circle,rgba(239,106,36,.75) 0%,rgba(194,56,15,.35) 40%,rgba(29,18,14,0) 70%)"></div>
+  <div class="grain"></div>
+  <div class="abs" id="s12w" style="left:0;right:0;top:250px;text-align:center">
+    <span class="lwr" id="s12big"><span class="hl" style="font-size:300px;background:linear-gradient(100deg,#F7C9A4 0%,#EF6A24 40%,#C2380F 80%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .05em">The Broad</span><svg class="loop" viewBox="0 0 300 180" preserveAspectRatio="none" style="left:44%;width:60%;top:-4%;height:112%"><path pathLength="1" stroke="#F4B48A" stroke-width="2.2"/></svg></span>
+  </div>
+  <div class="abs" id="s12t" style="left:0;right:0;top:640px;text-align:center;font:600 30px var(--body);color:var(--linen)">New media for the first continent <span style="color:var(--harmattan)">·</span> <b style="color:var(--bone)">thebroad.live</b></div>
+  <img id="s12b" src="img/b-glass-yellow.png" class="abs" style="height:90px;left:755px;top:770px">
+</section>
+
+<div id="wipe"><div id="wa"></div><div id="wb"></div></div>
+<div id="hud">
+  <div class="tl" style="display:none"><span class="lbl" id="hudL"></span></div>
+  <div class="tr"><span class="lbl" id="hudR"></span></div>
+  <div class="bar" id="hudBar"></div>
+</div>
+</div>
+
+<script>
+const LOOP = "M78 58 C118 22 232 24 258 70 C284 116 214 156 150 158 C84 160 34 132 44 94 C52 62 104 44 168 42";
+document.querySelectorAll('.loop path').forEach(p => p.setAttribute('d', LOOP));
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const cl = x => Math.max(0, Math.min(1, x));
+const E = {
+  out: t => 1 - Math.pow(1 - t, 3),
+  out5: t => 1 - Math.pow(1 - t, 5),
+  io: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+  back: t => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+  lin: t => t,
+};
+const P = (t, a, b, e = E.out) => e(cl((t - a) / (b - a)));
+const lerp = (a, b, p) => a + (b - a) * p;
+const tf = (el, s) => { el.style.transform = s; };
+const op = (el, o) => { el.style.opacity = o; };
+const words = root => [...root.querySelectorAll('.w>span')];
+const rise = (ws, t, a, step = .07, d = .7) => ws.forEach((w, i) => { const p = P(t, a + i * step, a + i * step + d, E.out5); tf(w, `translateY(${(1 - p) * 110}%)`); });
+const draw = (path, t, a, d = .9) => { path.style.strokeDashoffset = 1 - P(t, a, a + d, E.io); };
+
+/* ---------- build dynamic pieces ---------- */
+const COLOURS = [["Java Brown","#1D120E","#F7F1EA"],["Potting Soil","#462E24","#F7F1EA"],["Sceptre Red","#490B0C","#F7F1EA"],["Laterite","#C2380F","#F7F1EA"],["Harmattan","#EF6A24","#1D120E"],["Haze","#F4B48A","#1D120E"],["Transparent Yellow","#F3E5C2","#1D120E"],["Bone","#F7F1EA","#1D120E"],["Linen","#CBC5BA","#1D120E"],["Cerulean","#A4BCD4","#1D120E"]];
+$('#s3bars').innerHTML = COLOURS.map(([n, h, ink]) => `<div class="bar3" style="position:relative;flex:1 1 0;background:${h};color:${ink}"><div style="position:absolute;left:22px;right:10px;bottom:56px"><div style="font:800 22px var(--head);letter-spacing:-.01em;line-height:1.1">${n}</div><div style="font:600 15px var(--body);opacity:.75;margin-top:6px;letter-spacing:.06em">${h}</div></div></div>`).join('');
+const GR = [["Dusk","g-dusk"],["Noon","g-noon"],["Night","g-night"],["Ember","g-ember"],["Tide","g-tide"]];
+$('#s4fan').innerHTML = GR.map(([n, g]) => `<div class="fanc eared ${g}" style="--e:46px;position:absolute;left:-150px;top:-880px;width:300px;height:560px;transform-origin:150px 880px"><span class="ear"></span><div class="grain"></div><div style="position:absolute;left:26px;top:26px;font:800 40px var(--head);letter-spacing:-.02em">${n}</div></div>`).join('');
+const COLS = [["Toll Gate","toll","g-sce","linen","Who pays at the border, and who sets the price."],["Salt","salt","g-haze","java","The people's economy: trade, work, the street."],["Fictional Ideas","ideas","g-cer","java","What the continent could build next."],["The Weekly","weekly","g-noon","java","Every Monday: the week in full view."],["The Rant","rant","g-ember","linen","Every two weeks: one argument, no hedging."]];
+$('#s6p').innerHTML = COLS.map(([n, c, g, v, d], i) => `<div class="colp ${g}" style="position:relative;flex:1;overflow:hidden;border-right:1px solid rgba(29,18,14,.15)"><div class="grain"></div>
+  <div style="position:absolute;left:30px;top:120px"><span class="chip" style="font-size:16px">${n}${i < 3 ? ' · 0' + (i + 3) : ''} <i></i></span></div>
+  <img class="colico" src="../assets/icons/${c}-${v}.svg" style="position:absolute;left:50%;top:330px;width:190px;margin-left:-95px">
+  <div class="coltx" style="position:absolute;left:30px;right:30px;bottom:110px"><div class="hl" style="font-size:44px">${n}</div><div style="font:500 19px/1.45 var(--body);margin-top:14px;opacity:.85">${d}</div></div></div>`).join('');
+const PATS = ["tollgate-yellow-on-sceptre","salt-java-on-yellow","ideas-java-on-cerulean","weekly-linen-on-soil","rant-yellow-on-java","weave-java-on-cerulean","chevron-yellow-on-sceptre","rule-java-on-yellow"];
+$('#s7g').innerHTML = PATS.map(p => `<div class="pt" style="background:url(../assets/patterns/${p}.svg);background-size:1300px"></div>`).join('');
+const FEED = ["f-episode-salt","f-weekly-issue","f-rant-ember","f-ideas-tide","f-brand-dusk","f-toll-cer","f-live-night","f-question-bone","f-photo-harm"];
+$('#s8g').innerHTML = FEED.map(f => `<img class="fp" src="../assets/social/feed/${f}.jpg" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;box-shadow:0 14px 30px rgba(29,18,14,.18)">`).join('');
+const R1 = ["merch/r-tee-toll.jpg","merch/x-hoodie-pair.jpg","merch/m-studio-cap.jpg","merch/r-tote-salt.jpg","merch/m-badge-press.jpg","merch/x-tee-black-rant.jpg","merch/p-tote-ink.jpg","merch/m-studio-crew-tee.jpg"];
+const R2 = ["merch/m-tote-natural.jpg","merch/r-tee-ideas.jpg","merch/x-tote-black-card.jpg","merch/p-hoodie-back.jpg","merch/m-tee-white-slogan.jpg","merch/m-badge-crew.jpg","merch/x-tee-white-model.jpg","merch/m-studio-cap-tee.jpg"];
+const mk = (r) => r.map(f => `<div class="m eared" style="--e:34px"><img src="../assets/${f}"><span class="ear"></span></div>`).join('');
+$('#s11r1').innerHTML = mk(R1); $('#s11r2').innerHTML = mk(R2);
+
+/* ---------- timeline ---------- */
+const S = [ // id, start, dur, hud ink, chapter
+  ['s0', 0, 4.6, 'light', ''],
+  ['s1', 4.6, 4.0, 'dark', 'The idea'],
+  ['s2', 8.6, 4.6, 'dark', '01 Logo'],
+  ['s3', 13.2, 4.4, 'dark', '02 Colour'],
+  ['s4', 17.6, 4.6, 'light', '02 Gradients'],
+  ['s5', 22.2, 4.4, 'dark', '03 Type'],
+  ['s6', 26.6, 5.0, 'dark', 'Five columns'],
+  ['s7', 31.6, 4.2, 'light', '04 Patterns'],
+  ['s8', 35.8, 7.0, 'dark', '05 Social'],
+  ['s9', 42.8, 8.4, 'dark', '06 Website'],
+  ['s10', 51.2, 6.8, 'light', '07 Out of home'],
+  ['s11', 58.0, 7.0, 'dark', '08 Merch'],
+  ['s12', 65.0, 5.0, 'light', ''],
+];
+const TOTAL = 70;
+const WIPES = [null, ['#EF6A24', '#1D120E'], ['#1D120E', '#F4B48A'], ['#C2380F', '#F7F1EA'], ['#EF6A24', '#1D120E'], ['#F4B48A', '#C2380F'], ['#1D120E', '#EF6A24'], ['#A4BCD4', '#1D120E'], ['#EF6A24', '#F3E5C2'], ['#1D120E', '#A4BCD4'], ['#C2380F', '#1D120E'], ['#F4B48A', '#EF6A24'], ['#1D120E', '#C2380F']];
+
+const R = {};
+R.s0 = t => {
+  const g = $('#s0g'); g.style.clipPath = `circle(${lerp(0, 75, P(t, .1, 1.6, E.io))}% at 50% 62%)`;
+  const b = $('#s0b'), wm = $('#s0wm');
+  const pin = P(t, .2, 1.0, E.back), mv = P(t, 1.3, 2.0, E.io);
+  tf(b, `scale(${lerp(.4, 1, pin) * lerp(1, .5, mv)}) rotate(${lerp(-25, 0, pin) + mv * 20}deg)`); op(b, cl(t / .3) * (1 - mv));
+  wm.style.clipPath = `inset(-20% ${(1 - P(t, 1.45, 2.25, E.io)) * 100}% -20% 0)`;
+  tf(wm, `scale(${lerp(1.08, 1, P(t, 1.45, 2.6))})`);
+  rise(words($('#s0t')), t, 2.3, .08);
+  draw($('#s0t path'), t, 3.0, 1.0);
+  tf($('#s0all'), `scale(${lerp(1, 1.04, P(t, 0, 4.6, E.lin))})`);
+};
+R.s1 = t => {
+  op($('#s1k'), P(t, .3, .8));
+  rise(words($('#s1h')), t, .35, .12, .8);
+  draw($('#s1h path'), t, 1.3, 1.0);
+  op($('#s1f'), P(t, 1.9, 2.6)); tf($('#s1f'), `translateY(${(1 - P(t, 1.9, 2.6)) * 20}px)`);
+  tf($('#s1blob'), `translate(${Math.sin(t * .9) * 60 - 80 * t}px, ${-60 * t}px)`);
+};
+R.s2 = t => {
+  $('#s2l').style.clipPath = `inset(0 ${(1 - P(t, 0, .8, E.io)) * 100}% 0 0)`;
+  const pb = P(t, .4, 1.4, E.back);
+  tf($('#s2b'), `scale(${lerp(.3, 1, pb)}) rotate(${lerp(90, 0, pb) + Math.sin(t * 1.4) * 3 * P(t, 1.4, 2)}deg)`); op($('#s2b'), P(t, .4, .7));
+  op($('#s2c'), P(t, .6, 1));
+  $('#s2wm').style.clipPath = `inset(-10% ${(1 - P(t, .8, 1.7, E.io)) * 100}% -10% 0)`;
+  $$('#s2av img').forEach((im, i) => { const p = P(t, 1.5 + i * .12, 2.1 + i * .12, E.back); tf(im, `scale(${p}) rotate(${(1 - p) * -40}deg)`); });
+  const pl = P(t, 2.4, 3.2); tf($('#s2lk'), `translateY(${(1 - pl) * 40}px)`); op($('#s2lk'), pl);
+};
+R.s3 = t => {
+  $$('.bar3').forEach((b, i) => {
+    const p = P(t, .1 + i * .07, .9 + i * .07, E.out5);
+    tf(b, `translateY(${(1 - p) * 100}%)`);
+    b.style.flexGrow = i === 4 ? lerp(1, 4.2, P(t, 2.2, 3.2, E.io)) : 1;
+    b.firstElementChild.style.opacity = P(t, .8 + i * .07, 1.3 + i * .07);
+  });
+  op($('#s3c'), P(t, 1, 1.4));
+};
+R.s4 = t => {
+  rise(words($('#s4h')), t, .2, .12);
+  draw($('#s4h path'), t, .9, .9);
+  const spread = P(t, .7, 2.0, E.io);
+  $$('.fanc').forEach((c, i) => {
+    const pin = P(t, .1 + i * .08, .9 + i * .08, E.out5);
+    const ang = (i - 2) * 13 * spread + Math.sin(t * .8) * 1.5 * spread;
+    tf(c, `translateY(${(1 - pin) * 700}px) rotate(${ang}deg)`);
+  });
+};
+R.s5 = t => {
+  op($('#s5c'), P(t, .2, .6));
+  const aa = $('#s5aa');
+  const w = t < 2.4 ? lerp(100, 900, P(t, .3, 2.4, E.io)) : lerp(900, 800, P(t, 2.4, 3.0, E.io));
+  aa.style.fontWeight = Math.round(w); aa.style.fontVariationSettings = `"wght" ${w.toFixed(0)}`;
+  op(aa, P(t, 0, .5));
+  $('#s5wt').textContent = 'WEIGHT ' + Math.round(w / 10) * 10;
+  const pr = P(t, .6, 1.4); op($('#s5r'), pr); tf($('#s5r'), `translateX(${(1 - pr) * 60}px)`);
+  tf($('#s5m'), `translateX(${-t * 160}px)`);
+};
+R.s6 = t => {
+  $$('.colp').forEach((c, i) => {
+    const p = P(t, .1 + i * .11, 1.0 + i * .11, E.out5);
+    c.style.clipPath = `inset(0 0 ${(1 - p) * 100}% 0)`;
+    const ic = c.querySelector('.colico'), pi = P(t, .6 + i * .11, 1.3 + i * .11, E.back);
+    tf(ic, `translateY(${Math.sin(t * 2.2 + i * 1.3) * 10 * P(t, 1.3, 1.8)}px) scale(${pi}) rotate(${(1 - pi) * 25}deg)`);
+    const tx = c.querySelector('.coltx'), pt = P(t, .9 + i * .11, 1.6 + i * .11);
+    op(tx, pt); tf(tx, `translateY(${(1 - pt) * 30}px)`);
+  });
+};
+R.s7 = t => {
+  $$('.pt').forEach((p, i) => {
+    const pin = P(t, .05 + i * .07, .75 + i * .07, E.out5);
+    tf(p, `scale(${lerp(.6, 1, pin)})`); op(p, pin);
+    p.style.backgroundPosition = `${(i % 2 ? -1 : 1) * t * 40}px ${t * 30}px`;
+  });
+  const pc = P(t, 1.0, 1.6, E.back); tf($('#s7card'), `scale(${pc})`);
+};
+R.s8 = t => {
+  op($('#s8c'), P(t, .3, .7));
+  const p1 = P(t, .1, .9, E.out5); tf($('#s8p1'), `translateY(${(1 - p1) * 900}px) rotate(${(1 - p1) * -8}deg)`);
+  const p2 = P(t, .4, 1.2, E.out5); tf($('#s8p2'), `translateY(${(1 - p2) * 900}px) rotate(${(1 - p2) * 8}deg)`);
+  const i1 = $('#s8i1'), i2 = $('#s8i2');
+  const h1 = i1.offsetHeight - 668, h2 = i2.offsetHeight - 668;
+  tf(i1, `translateY(${-h1 * P(t, 1.4, 6.4, E.io)}px)`);
+  tf(i2, `translateY(${-h2 * P(t, 1.8, 6.6, E.io)}px)`);
+  $$('.fp').forEach((f, i) => { const p = P(t, .6 + i * .09, 1.3 + i * .09, E.back); tf(f, `scale(${p}) rotate(${(1 - p) * (i % 2 ? 10 : -10)}deg)`); });
+};
+R.s9 = t => {
+  op($('#s9c'), P(t, .3, .7));
+  const pb = P(t, 0, .9, E.out5); tf($('#s9b'), `translateY(${(1 - pb) * 600}px) scale(${lerp(.9, 1, pb)})`);
+  const pp = P(t, .3, 1.1, E.out5); tf($('#s9p'), `translateX(${(1 - pp) * 600}px)`);
+  const a = $('#s9i1'), b = $('#s9i2');
+  const ha = a.offsetHeight - 752, hb = b.offsetHeight - 752;
+  tf(a, `translateY(${-ha * P(t, 1.0, 4.6, E.io)}px)`);
+  const sw = P(t, 4.7, 5.3, E.io);
+  b.style.clipPath = `inset(0 0 0 ${(1 - sw) * 100}%)`;
+  tf(b, `translateY(${-hb * P(t, 5.4, 8.2, E.io)}px)`);
+  $('#s9u').textContent = sw > .5 ? 'thebroad.live/toll-gate' : 'thebroad.live';
+  const m1 = $('#s9m1'), m2 = $('#s9m2');
+  tf(m1, `translateY(${-(m1.offsetHeight - 668) * P(t, 1.2, 4.4, E.io)}px)`);
+  m2.style.clipPath = `inset(0 0 0 ${(1 - P(t, 4.8, 5.4, E.io)) * 100}%)`;
+};
+R.s10 = t => {
+  const shots = [['#s10a', 0, 2.0], ['#s10b', 1.8, 3.6], ['#s10c', 3.4, 5.3], ['#s10d', 5.1, 6.8]];
+  shots.forEach(([id, a, b], i) => {
+    const el = $(id), rv = i === 0 ? 1 : P(t, a, a + .6, E.io);
+    el.style.clipPath = `inset(0 0 0 ${(1 - rv) * 100}%)`;
+    el.style.visibility = t >= a - .01 ? 'visible' : 'hidden';
+    el.querySelectorAll('img').forEach((im, k) => tf(im, `scale(${lerp(1.16, 1.0, P(t, a + k * .15, b + .6, E.lin))})`));
+  });
+  op($('#s10cap'), P(t, .4, .8));
+};
+R.s11 = t => {
+  const r1 = $('#s11r1'), r2 = $('#s11r2');
+  const w1 = r1.scrollWidth, w2 = r2.scrollWidth;
+  const pan = P(t, 0, 7, E.lin);
+  tf(r1, `translateX(${lerp(60, 1600 - w1 - 60, E.io(pan))}px)`);
+  tf(r2, `translateX(${lerp(1600 - w2 - 60, 60, E.io(pan))}px)`);
+  [...r1.children, ...r2.children].forEach((m, i) => {
+    const k = i % R1.length, p = P(t, .1 + k * .1, .9 + k * .1, E.out5);
+    m.style.clipPath = `inset(${(1 - p) * 100}% 0 0 0)`;
+  });
+  op($('#s11c'), P(t, .3, .7));
+};
+R.s12 = t => {
+  const big = $('#s12big');
+  big.style.clipPath = `inset(-20% ${(1 - P(t, .2, 1.4, E.io)) * 100}% -20% 0)`;
+  tf(big, `translateY(${(1 - P(t, .2, 1.4)) * 40}px)`);
+  draw($('#s12big path'), t, 1.2, 1.1);
+  op($('#s12t'), P(t, 1.8, 2.4)); tf($('#s12t'), `translateY(${(1 - P(t, 1.8, 2.4)) * 20}px)`);
+  const pb = P(t, 2.2, 3.0, E.back); tf($('#s12b'), `scale(${pb}) rotate(${(1 - pb) * -30}deg)`);
+  tf($('#s12glow'), `translate(${t * 120}px, ${-t * 50}px) scale(${1 + t * .05})`);
+};
+
+function render(T) {
+  S.forEach(([id, a, d, ink, ch], i) => {
+    const el = document.getElementById(id), on = T >= a && T < a + d + (i === S.length - 1 ? 1 : 0);
+    el.style.visibility = on ? 'visible' : 'hidden';
+    if (on) {
+      R[id](T - a);
+      const hud = document.getElementById('hud'), c = ink === 'light' ? '#F7F1EA' : '#1D120E';
+      $('#hudL').style.color = c; $('#hudR').style.color = c; $('#hudR').textContent = ch;
+      hud.style.opacity = (id === 's0' || id === 's12') ? 0 : 1;
+    }
+  });
+  // two-tone wipes at each scene boundary
+  let wa = 110, wb = 110;
+  S.forEach(([id, a], i) => {
+    if (!i) return;
+    if (T > a - .45 && T < a + .6) {
+      const [ca, cb] = WIPES[i];
+      $('#wa').style.background = ca; $('#wb').style.background = cb;
+      const pa = E.io(cl((T - (a - .4)) / .8)), pb = E.io(cl((T - (a - .3)) / .8));
+      wa = (1 - 2 * pa) * 100; wb = (1 - 2 * pb) * 100;
+    }
+  });
+  $('#wa').style.transform = `translateX(${wa}%)`; $('#wb').style.transform = `translateX(${wb}%)`;
+  $('#wa').style.zIndex = 2; $('#wb').style.zIndex = 1;
+  $('#hudBar').style.transform = `scaleX(${T / TOTAL})`;
+}
+window.__render = render;
+window.__total = TOTAL;
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => 0))]).then(() => {
+  // pattern svgs as backgrounds: preload
+  return Promise.all(PATS.map(p => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = `../assets/patterns/${p}.svg`; })));
+}).then(() => { render(0); window.__ready = true; });
+if (location.search.includes('play')) { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % TOTAL); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+const m = location.search.match(/t=([\d.]+)/); if (m) setTimeout(() => render(+m[1]), 600);
+</script>
+</body></html>

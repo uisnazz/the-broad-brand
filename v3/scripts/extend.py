@@ -327,6 +327,39 @@ page("x-feed-x", 1200, 2400, f"""
 {xpost("Stop waiting for the permit. The Rant, every two weeks.", "../assets/social/feed/f-rant-ember.jpg", "4/5", "1d", ["120", "870", "5.2K", "210K"])}
 </div>""", "assets/social/x-feed-x.png")
 
+# ------------------------------------------------------------ Reel posters (more street mockups)
+page("r-city-rant", 1200, 1824, f"""
+<div class="fill g-ember"><div class="grain"></div>
+<div class="abs" style="left:90px;top:100px">{ctag("rant", 13, 44)}</div>
+<div class="abs" style="left:90px;top:300px">{icon("rant", "linen", 300)}</div>
+<div class="abs" style="left:90px;right:90px;bottom:320px">{hl("Stop waiting for the " + loopword("permit", HAZE, 2.8, "."), 170, YEL, "line-height:.92")}</div>
+<div class="abs" style="left:90px;right:90px;bottom:100px;display:flex;align-items:center;justify-content:space-between">
+<span class="label" style="font-size:32px;color:{HAZE}">The Rant · every two weeks</span>{mark(150, "dark")}</div></div>""", "assets/street/r-city-rant.png")
+
+page("r-city-ideas", 1200, 1824, f"""
+<div class="fill g-tide"><div class="grain"></div>
+<div class="abs" style="left:90px;top:100px">{ctag("ideas", 3, 44)}</div>
+<div class="abs" style="right:110px;top:260px">{icon("ideas", "java", 380)}</div>
+<div class="abs" style="left:90px;right:90px;bottom:320px">{hl("What would Lagos build with an extra " + loopword("hour", JAVA, 2.8, "?"), 150, JAVA, "line-height:.95")}</div>
+<div class="abs" style="left:90px;right:90px;bottom:100px;display:flex;align-items:center;justify-content:space-between">
+<span class="label" style="font-size:32px;color:{JAVA}">Fictional Ideas · read the essay</span>{mark(150, "cer")}</div></div>""", "assets/street/r-city-ideas.png")
+
+page("r-bill-weekly", 2464, 1249, f"""
+<div class="fill g-noon"><div class="grain"></div>
+<div class="abs" style="left:130px;top:120px">{ctag("weekly", None, 56)}</div>
+<div class="abs" style="left:130px;top:300px;right:760px">{hl("The week, in " + loopword("full", LAT, 2.6) + " view.", 250, JAVA, "line-height:.92")}</div>
+<div class="abs" style="right:170px;top:200px">{icon("weekly", "java", 560)}</div>
+<div class="abs" style="left:0;right:0;bottom:0;height:200px;background:{JAVA};display:flex;align-items:center;justify-content:space-between;padding:0 130px">
+<span class="label" style="font-size:46px;color:{LIN};letter-spacing:.2em">EVERY MONDAY · FREE</span><span class="hl" style="font-size:70px;color:{HAZE}">thebroad.live/weekly</span></div></div>""", "assets/street/r-bill-weekly.png")
+
+page("r-bus-toll", 1200, 1840, f"""
+<div class="fill tx-crumpled"><div class="grain"></div>
+<div class="abs" style="left:90px;top:100px">{ctag("toll", 5, 44)}</div>
+<div class="abs" style="left:90px;top:300px">{icon("toll", "linen", 330)}</div>
+<div class="abs" style="left:90px;right:90px;bottom:330px">{hl("Who pays at the " + loopword("border", HAZE, 2.8, "?"), 180, YEL, "line-height:.92")}</div>
+<div class="abs" style="left:90px;right:90px;bottom:100px;display:flex;align-items:center;justify-content:space-between">
+<span class="label" style="font-size:32px;color:{HAZE}">Toll Gate · watch on YouTube</span>{mark(150, "dark")}</div></div>""", "assets/street/r-bus-toll.png")
+
 def render():
     for name, w, h, out, transparent in JOBS:
         path = os.path.join(ROOT, out)
